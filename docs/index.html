@@ -75,6 +75,13 @@ a{color:var(--acc)}
 a.tcard:hover{border-color:var(--acc);background:var(--acc2)}
 .tcard .ic{font-size:24px;line-height:1}.tcard b{font-size:13.5px;display:block}.tcard span{font-size:11.5px;color:var(--sub)}
 .tcard.off{opacity:.55;cursor:default}.tcard.cur{border-color:var(--acc)}
+#kwmenu{position:absolute;display:none;z-index:30;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.12);padding:8px;min-width:190px}
+#kwmenu b{display:block;font-size:13px;margin:2px 4px 6px}#kwmenu button{display:block;width:100%;text-align:left;border:0;background:none;padding:6px 8px;border-radius:6px;font-size:13px;cursor:pointer}
+#kwmenu button:hover{background:var(--acc2)}
+.hist{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:12px}.hist span{background:#f1ede5;border-radius:6px;padding:2px 7px}.hist i{color:var(--sub);font-style:normal}
+.prow td{background:#faf8f4}.prow .pl{margin:6px 0 10px}.prow .pl b{font-size:13px}
+.selbar{position:sticky;bottom:12px;margin:0 24px;background:var(--ink);color:#fff;border-radius:12px;padding:10px 14px;display:flex;gap:10px;align-items:center;font-size:13px}
+.selbar button{border:0;border-radius:8px;padding:6px 12px;cursor:pointer}
 .search{display:flex;gap:8px;padding:4px 24px 6px}
 .search input{flex:1;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;background:var(--card)}
 .search button{border:0;border-radius:10px;padding:0 16px;background:var(--acc);color:#fff;font-size:13px;cursor:pointer}
@@ -133,7 +140,7 @@ header,.report,.tabs,.filters,.search,.bp,.set,.qchips{padding-left:12px;padding
 <section class="filters" id="filters">
   <input id="fBrand" list="brandList" placeholder="브랜드 검색 (전체)" style="width:160px"><datalist id="brandList"></datalist>
   <select id="fSource"><option value="">전체 출처</option><option value="watch">⭐ 집중 감시</option><option value="brand">📋 일반 수집</option><option value="sweep">🔎 키워드 발굴</option></select>
-  <select id="fStatus"><option value="">전체 상태</option><option value="on">게재 중</option><option value="off">종료</option><option value="new">오늘 신규</option><option value="winend">🏆 종료된 위닝</option></select>
+  <select id="fStatus"><option value="">전체 상태</option><option value="on">게재 중</option><option value="off">종료</option><option value="new">오늘 신규</option><option value="winend">🏆 종료된 위닝</option><option value="resumed">🔁 재개된 광고</option></select>
   <label>최소 <input id="fDays" type="number" min="0" value="0" style="width:56px">일</label>
   <select id="fGrade"><option value="">모든 등급</option><option>A</option><option>B</option><option>C</option><option value="none">미분석</option></select>
   <select id="fType"><option value="">모든 유형</option><option value="video">🎬 영상</option><option value="image">🖼 이미지</option><option value="carousel">🗂 카드뉴스</option></select>
@@ -141,6 +148,7 @@ header,.report,.tabs,.filters,.search,.bp,.set,.qchips{padding-left:12px;padding
   <select id="fCh"><option value="">모든 랜딩</option></select>
   <input id="fText" placeholder="문구·소구점 검색" style="width:140px">
   <label><input id="fPartner" type="checkbox"> 협력 광고만</label>
+  <label title="싱글원처럼 플랫폼 이름으로 돌리는 광고"><input id="fChannel" type="checkbox"> 🛒 싱글원 광고만</label>
   <label><input id="fRisk" type="checkbox"> 약기법 주의 숨기기</label>
   <label title="숨김 처리한 브랜드도 함께 보기"><input id="fShowHidden" type="checkbox" onchange="SHOWHIDDEN=this.checked;refreshBrandList();render()"> 🙈 숨긴 브랜드 보기</label>
   <select id="fSort"><option value="days">게재일수순</option><option value="new">최신 발견순</option></select>
@@ -153,7 +161,9 @@ header,.report,.tabs,.filters,.search,.bp,.set,.qchips{padding-left:12px;padding
 
 <script>
 let D = null, VIEW = "ads", LIMIT = 120, TODAY = "", SHA = null, BRAND = null, AIQ = null, TREND = { unit: "week", off: 0 };
-let SET = { watch: [], brands: [], keywords: [], blocked_pages: [], hidden: [], aliases: {} };
+let SET = { watch: [], brands: [], keywords: [], blocked_pages: [], hidden: [], trend_hidden: [], aliases: {}, synonyms: {}, channels: {}, ad_brands: {} };
+let PMODE = "brand", POPEN = null, SELB = new Set();
+const TREND_SUGGEST = ["QOO10", "PR", "メガ割", "OFF", "GET", "AMAZON", "JAPAN", "チェック", "最大", "購入", "公式", "限定", "今だけ", "セール", "クーポン"];
 let SHOWHIDDEN = false;
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -193,17 +203,60 @@ if (store.get("adpw")) unlock(store.get("adpw"), true).catch(() => store.del("ad
 
 // ---------- 공통 ----------
 const isTier = (a, t) => a.source === t;
-function brandOf(a) {
-  if (a.source === "watch" || a.source === "brand") return a.brand;
-  return SET.aliases[a.page_name] || a.page_name || a.brand;
+// ---------- 브랜드 판별 (동의어 · 광고별 판별 · 싱글원 같은 채널 계정) ----------
+const norm = s => String(s ?? "").toLowerCase().replace(/[\s_\-・.,'’!！?？()（）【】\[\]「」]+/g, "");
+const GENERIC = new Set(["japan", "jp", "official", "公式", "qoo10", "beauty", "cosme", "shop", "store", "korea", "韓国", "kbeauty", "skincare"].map(norm));
+let BIDX = null, BCACHE = new Map();
+function resetBrand() { BIDX = null; BCACHE = new Map(); }
+function brandIndex() {
+  if (BIDX) return BIDX;
+  const canon = new Map();                                   // 표기(정규화) → 대표 이름
+  const add = (c, v) => { const k = norm(v); if (k && !canon.has(k)) canon.set(k, c); };
+  for (const [c, vs] of Object.entries(SET.synonyms || {})) { add(c, c); (vs || []).forEach(v => add(c, v)); }
+  const C = x => canon.get(norm(x)) || x;
+  for (const w of [...SET.watch, ...SET.brands]) { const c = C(w.name); add(c, w.name); (w.page_names || []).forEach(v => add(c, v)); }
+  for (const v of [...Object.values(SET.aliases || {}), ...Object.values(SET.ad_brands || {})]) add(C(v), v);
+  const terms = [...canon.entries()].filter(([k]) => (/[a-z0-9]/.test(k) ? k.length >= 3 : k.length >= 2) && !GENERIC.has(k))
+    .sort((a, b) => b[0].length - a[0].length);
+  return BIDX = { canon, terms, C };
 }
+const canonName = x => brandIndex().C(x);
+const textOf = a => a._t ??= norm([a.body, a.title, a.link_url, a.link_caption].join(" "));
+function detectBrand(a) {                                     // 광고 문구·랜딩 주소에서 브랜드 찾기
+  const t = textOf(a), cnt = {};
+  for (const [k, c] of brandIndex().terms) if (t.includes(k)) cnt[c] = (cnt[c] || 0) + k.length;
+  return Object.entries(cnt).sort((x, y) => y[1] - x[1])[0]?.[0] || null;
+}
+function accountBrand(page) {                                 // 계정 이름 자체가 아는 브랜드인지
+  const { canon, terms } = brandIndex(), k = norm(page);
+  if (canon.has(k)) return canon.get(k);
+  for (const [t, c] of terms) if (t.length >= 4 && k.includes(t)) return c;
+  return null;
+}
+const channelOf = a => (SET.channels || {})[a.page_name] || null;
+function resolve(a) {
+  let r = BCACHE.get(a.id); if (r) return r;
+  const page = a.page_name || "", ch = channelOf(a), C = canonName;
+  if (SET.ad_brands?.[a.id]) r = { b: C(SET.ad_brands[a.id]), how: "manual", ch };
+  else if (ch) { const d = detectBrand(a) || a.analysis?.brand_guess;
+    r = d ? { b: C(d), how: "channel", ch } : { b: `${ch} · 브랜드 미확인`, how: "channel", ch, unknown: true }; }
+  else if (a.source === "watch" || a.source === "brand") r = { b: C(a.brand), how: "tier" };
+  else if (SET.aliases?.[page]) r = { b: C(SET.aliases[page]), how: "alias" };
+  else { const ab = accountBrand(page);
+    if (ab) r = { b: ab, how: "account" };
+    else { const d = detectBrand(a); r = d ? { b: d, how: "text" } : { b: C(page || a.brand), how: "page" }; } }
+  BCACHE.set(a.id, r); return r;
+}
+const brandOf = a => resolve(a).b;
 function guessOf(page) { return SET.aliases[page] ? null : (D.brand_guess || {})[page] || null; }
 function brandLabel(a) {
-  const b = brandOf(a), page = a.page_name || "";
-  if (b && page && b !== page) return `${esc(page)} <span class="guess">(${esc(b)})</span>`;
+  const r = resolve(a), page = a.page_name || "";
+  if (r.ch) return r.unknown ? `<span class="guess">브랜드 미확인</span> <span class="guess">(${esc(r.ch)})</span>` : `${esc(r.b)} <span class="guess">(${esc(r.ch)})</span>`;
+  if (r.b && page && norm(r.b) !== norm(page)) return `${esc(page)} <span class="guess">(${esc(r.b)})</span>`;
   const g = guessOf(page);
-  return g ? `${esc(page)} <span class="guess q" title="추측 — 브랜드 탭에서 ✔로 확정">(${esc(g)}?)</span>` : esc(b);
+  return g ? `${esc(page)} <span class="guess q" title="추측 — 브랜드 탭에서 ✔로 확정">(${esc(g)}?)</span>` : esc(r.b);
 }
+const resumed = a => (a.history || []).some(x => x.e === "resume");
 const tierIcon = a => a.source === "watch" ? "⭐ " : a.source === "brand" ? "📋 " : "";
 const blockedSet = () => new Set(SET.blocked_pages.map(x => x.toLowerCase()));
 const hiddenSet = () => new Set(SET.hidden || []);
@@ -251,7 +304,7 @@ function refreshBrandList() {
 function resetFilters() {
   ["#fBrand", "#fText"].forEach(k => $(k).value = "");
   ["#fSource", "#fStatus", "#fGrade", "#fType", "#fCat", "#fCh"].forEach(k => $(k).value = "");
-  $("#fDays").value = 0; $("#fPartner").checked = false; $("#fRisk").checked = false;
+  $("#fDays").value = 0; $("#fPartner").checked = false; $("#fRisk").checked = false; $("#fChannel").checked = false;
 }
 function setView(v) {
   VIEW = v;
@@ -274,7 +327,8 @@ function filtered() {
     (!b || brandOf(a).toLowerCase() === b || brandOf(a).toLowerCase().includes(b) || (a.page_name || "").toLowerCase().includes(b)) &&
     (!src || a.source === src) &&
     (!st || (st === "on" && a.is_active) || (st === "off" && !a.is_active) || (st === "new" && a.first_seen === TODAY)
-         || (st === "winend" && !a.is_active && isWin(a))) &&
+         || (st === "winend" && !a.is_active && isWin(a)) || (st === "resumed" && resumed(a))) &&
+    (!$("#fChannel").checked || channelOf(a)) &&
     a.run_days >= days &&
     (!g || (g === "none" ? !a.analysis : a.analysis?.grade === g)) &&
     (!p || a.partner) &&
@@ -310,6 +364,7 @@ function card(a) {
   const tags = (an?.appeal_points || []).slice(0, 2).map(t => `<span class="tag">${esc(t)}</span>`).join("")
     + (a.cats || []).slice(0, 1).map(c => `<span class="tag cat">${esc(c)}</span>`).join("")
     + (a.channel ? `<span class="tag ch">${esc(a.channel)}</span>` : "")
+    + (resumed(a) ? `<span class="tag" style="background:#e6f0ff;color:#2b6cb0">🔁 재개</span>` : "")
     + (a.partner ? `<span class="tag p">🤝 ${esc(a.partner)}</span>` : "")
     + (an && an.yakkiho_risk && an.yakkiho_risk !== "없음" ? `<span class="tag r">⚠ 약기법</span>` : "");
   return `<div class="ad" data-id="${a.id}">
@@ -375,7 +430,9 @@ function openModal(id) {
         ${an?.grade ? `<span class="grade g${an.grade}" style="position:static;display:inline-grid;vertical-align:middle">${an.grade}</span>` : ""}</h2>
       <div class="small">${a.source === "sweep" ? `<a href="#" onclick="renameAlias(${qa(a.page_name)});return false">✏️ 실제 브랜드 지정</a>${g ? ` · <a href="#" onclick="confirmGuess(${qa(a.page_name)});return false">✔ '${esc(g)}' 맞아요</a>` : ""} · ` : ""}
         ${a.run_days}일 게재 (${esc(startOf(a))} ~ ${a.is_active ? "게재 중" : esc(a.end_date || "")}) · <a href="${a.ad_url}" target="_blank">광고 라이브러리 ↗</a></div>
+      <div class="small" style="margin-top:4px">📣 광고 계정: ${esc(a.page_name)} · <a href="#" onclick="setAdBrand(${qa(a.id)});return false">✏️ 이 광고만 브랜드 지정</a></div>
       ${a.partner ? row("🤝 파트너십", `${esc(a.page_name)} × ${esc(a.partner)}`) : ""}
+      ${row(`📜 게재 히스토리 · 실제 게재 ${a.active_days ?? a.run_days}일`, histHtml(a))}
       ${a.link_url ? row("🔗 랜딩페이지 " + (a.channel ? `<span class="tag ch">${esc(a.channel)}</span>` : ""), `<a href="${esc(a.link_url)}" target="_blank" style="word-break:break-all">${esc(a.link_url.length > 90 ? a.link_url.slice(0, 90) + "…" : a.link_url)}</a>`) : ""}
       ${(a.cats || []).length ? row("카테고리", a.cats.map(c => `<span class="tag cat">${esc(c)}</span>`).join(" ")) : ""}
       ${an ? `
@@ -400,6 +457,20 @@ function openModal(id) {
   $("#modal").classList.add("on");
   $("#box").scrollTop = 0;
   document.querySelectorAll("#box .mini > div").forEach(el => el.onclick = () => openModal(el.dataset.id));
+}
+function histHtml(a) {
+  const h = a.history?.length ? a.history : [{ d: startOf(a), e: "start" }, ...(a.is_active ? [] : [{ d: a.end_date, e: "end" }])];
+  const L = { start: "🟢 시작", end: "🔴 종료", resume: "🔁 재개" };
+  return `<div class="hist">${h.map(x => `<span>${L[x.e] || x.e} ${esc((x.d || "").slice(5))}${x.est ? " <i>(추정)</i>" : ""}</span>`).join("<i>→</i>")}${a.is_active ? "<i>→</i><span>게재 중</span>" : ""}</div>`;
+}
+async function setAdBrand(id) {
+  const a = D.ads.find(x => x.id === id), cur = SET.ad_brands[id] || brandOf(a);
+  const v = prompt("이 광고의 브랜드를 입력하세요 (비우면 자동 판별로 되돌려요)", cur);
+  if (v === null) return;
+  const before = SET.ad_brands[id];
+  if (v.trim()) SET.ad_brands[id] = v.trim(); else delete SET.ad_brands[id];
+  if (await saveSettings(`광고 브랜드 지정: ${id} → ${v.trim() || "(자동)"}`)) { closeModal(); render(); }
+  else { if (before) SET.ad_brands[id] = before; else delete SET.ad_brands[id]; }
 }
 function closeModal() { $("#modal").classList.remove("on"); $("#box").innerHTML = ""; }
 
@@ -452,17 +523,44 @@ function period(unit, off) {
   const f = x => `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}-${String(x.getDate()).padStart(2, "0")}`;
   return [f(s), f(e)];
 }
-function countKw(ads) { const c = {}; ads.forEach(a => new Set(a.kw || []).forEach(w => c[w] = (c[w] || 0) + 1)); return c; }
+function countKw(ads) {
+  const hid = new Set(SET.trend_hidden || []), c = {};
+  ads.forEach(a => new Set(a.kw || []).forEach(w => { if (!hid.has(w)) c[w] = (c[w] || 0) + 1; }));
+  return c;
+}
+function kwMenu(ev, w) {
+  ev.stopPropagation();
+  let m = $("#kwmenu"); if (!m) { m = document.createElement("div"); m.id = "kwmenu"; document.body.appendChild(m);
+    document.addEventListener("click", () => m.style.display = "none"); }
+  m.innerHTML = `<b>${esc(w)}</b><button onclick="kwJump(${qa(w)})">🔎 이 키워드 광고 보기</button><button onclick="hideKw(${qa(w)})">🙈 트렌드에서 숨기기</button>`;
+  m.style.left = Math.min(ev.pageX, innerWidth - 220) + "px"; m.style.top = ev.pageY + "px"; m.style.display = "block";
+}
+async function hideKw(w) {
+  if (SET.trend_hidden.includes(w)) return;
+  SET.trend_hidden.push(w);
+  if (await saveSettings(`트렌드 키워드 숨김: ${w}`)) render(); else SET.trend_hidden.pop();
+}
+async function unhideKw(w) {
+  SET.trend_hidden = SET.trend_hidden.filter(x => x !== w);
+  if (await saveSettings(`트렌드 키워드 숨김 해제: ${w}`)) render();
+}
 function renderTrend() {
   const { unit, off } = TREND;
   const [s, e] = period(unit, off), [ps, pe] = period(unit, off + 1);
   const all = visibleAds();
   const cur = all.filter(a => startOf(a) >= s && startOf(a) <= e), prev = all.filter(a => startOf(a) >= ps && startOf(a) <= pe);
   const c = countKw(cur), p = countKw(prev);
+  // 기간마다 광고 수가 달라서 (특히 진행 중인 기간) 개수 대신 '광고 중 비율'로 비교
+  const sh = (n, tot) => tot ? n / tot * 100 : 0;
+  const pct = x => x >= 10 ? Math.round(x) + "%" : x.toFixed(1) + "%";
+  const arrow = (w, n) => { const d = sh(n, cur.length) - sh(p[w] || 0, prev.length);
+    return d >= 0.5 ? '<span class="up">▲</span>' : d <= -0.5 ? '<span class="dn">▼</span>' : '<span class="small">–</span>'; };
   const top = Object.entries(c).sort((x, y) => y[1] - x[1]).slice(0, 70);
   const mx = top[0]?.[1] || 1;
-  const rising = Object.entries(c).filter(([w, n]) => n >= 2).map(([w, n]) => [w, n, p[w] || 0, (n + 1) / ((p[w] || 0) + 1)])
-    .sort((x, y) => y[3] - x[3] || y[1] - x[1]).slice(0, 15);
+  const rising = Object.entries(c).filter(([w, n]) => n >= 2)
+    .map(([w, n]) => [w, n, p[w] || 0, (sh(n, cur.length) + 0.5) / (sh(p[w] || 0, prev.length) + 0.5)])
+    .filter(x => x[3] > 1.2).sort((x, y) => y[3] - x[3] || y[1] - x[1]).slice(0, 15);
+  const ongoing = TODAY <= e;
   const cats = {}; cur.forEach(a => (a.cats || []).forEach(k => cats[k] = (cats[k] || 0) + 1));
   const colors = ["#3b2f8f", "#1f8a4c", "#b7791f", "#b23a3a", "#2b6cb0", "#6b46c1"];
   const shuffled = top.slice().sort((x, y) => (x[0].charCodeAt(0) * 7 + x[0].length) % 11 - (y[0].charCodeAt(0) * 7 + y[0].length) % 11);
@@ -471,13 +569,14 @@ function renderTrend() {
     <div class="per">${ub("day", "일간")}${ub("week", "주간")}${ub("month", "월간")}${ub("year", "연간")}
       <button class="tab" onclick="TREND.off++;render()">◀</button><b>${s}${s !== e ? " ~ " + e : ""}</b>
       <button class="tab" ${off === 0 ? "disabled" : ""} onclick="TREND.off=Math.max(0,TREND.off-1);render()">▶</button>
-      <span class="small">이 기간에 시작된 광고 ${cur.length}개 (이전 기간 ${prev.length}개)</span></div>
-    ${cur.length ? `<div class="cloud">${shuffled.map(([w, n], i) => `<span onclick="kwJump(${qa(w)})" title="${n}개 광고" style="font-size:${12 + Math.round(30 * Math.sqrt(n / mx))}px;color:${colors[i % colors.length]};font-weight:${n / mx > .4 ? 800 : 500}">${esc(w)}</span>`).join(" ")}</div>
+      <span class="small">이 기간에 시작된 광고 ${cur.length}개 (이전 기간 ${prev.length}개)${ongoing ? " · 진행 중인 기간이라 <b>비율</b>로 비교해요" : ""}
+        · 키워드를 누르면 광고 보기 / 🙈 숨기기${SET.trend_hidden.length ? ` · 숨긴 키워드 ${SET.trend_hidden.length}개` : ""}</span></div>
+    ${cur.length ? `<div class="cloud">${shuffled.map(([w, n], i) => `<span onclick="kwMenu(event,${qa(w)})" title="${n}개 광고 (${pct(sh(n, cur.length))})" style="font-size:${12 + Math.round(30 * Math.sqrt(n / mx))}px;color:${colors[i % colors.length]};font-weight:${n / mx > .4 ? 800 : 500}">${esc(w)}</span>`).join(" ")}</div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px">
-      <div class="panel"><h3>🔥 많이 쓴 키워드</h3><table class="tbl-sm" style="width:100%;margin:0"><tr><th>#</th><th>키워드</th><th>광고 수</th><th>이전</th></tr>
-        ${top.slice(0, 20).map(([w, n], i) => `<tr class="click" onclick="kwJump(${qa(w)})"><td>${i + 1}</td><td>${esc(w)}</td><td>${n}</td><td>${p[w] || 0} ${n > (p[w] || 0) ? '<span class="up">▲</span>' : n < (p[w] || 0) ? '<span class="dn">▼</span>' : ""}</td></tr>`).join("")}</table></div>
+      <div class="panel"><h3>🔥 많이 쓴 키워드</h3><table class="tbl-sm" style="width:100%;margin:0"><tr><th>#</th><th>키워드</th><th>이번</th><th>이전</th><th></th></tr>
+        ${top.slice(0, 20).map(([w, n], i) => `<tr class="click" onclick="kwMenu(event,${qa(w)})"><td>${i + 1}</td><td>${esc(w)}</td><td>${n} <span class="small">(${pct(sh(n, cur.length))})</span></td><td>${p[w] || 0} <span class="small">(${pct(sh(p[w] || 0, prev.length))})</span></td><td>${arrow(w, n)}</td></tr>`).join("")}</table></div>
       <div class="panel"><h3>🚀 급상승</h3><table class="tbl-sm" style="width:100%;margin:0"><tr><th>키워드</th><th>이번</th><th>이전</th></tr>
-        ${rising.map(([w, n, q]) => `<tr class="click" onclick="kwJump(${qa(w)})"><td>${esc(w)} ${q === 0 ? '<span class="tag r">NEW</span>' : ""}</td><td>${n}</td><td>${q}</td></tr>`).join("") || "<tr><td colspan=3 class=small>비교할 데이터가 아직 적어요</td></tr>"}</table>
+        ${rising.map(([w, n, q]) => `<tr class="click" onclick="kwMenu(event,${qa(w)})"><td>${esc(w)} ${q === 0 ? '<span class="tag r">NEW</span>' : ""}</td><td>${n} <span class="small">(${pct(sh(n, cur.length))})</span></td><td>${q} <span class="small">(${pct(sh(q, prev.length))})</span></td></tr>`).join("") || "<tr><td colspan=3 class=small>비교할 데이터가 아직 적어요</td></tr>"}</table>
         <h3 style="margin-top:14px">🧴 카테고리</h3>${Object.entries(cats).sort((x, y) => y[1] - x[1]).map(([k, n]) => `<span class="tag cat" style="margin:2px">${esc(k)} ${n}</span>`).join("") || '<span class="small">-</span>'}</div>
     </div>` : `<p class="empty">이 기간에 시작된 광고가 없어요. ◀ 로 이전 기간을 보세요.</p>`}
   </div>`;
@@ -485,25 +584,40 @@ function renderTrend() {
 function kwJump(w) { AIQ = null; $("#qinfo").innerHTML = ""; resetFilters(); $("#fText").value = w; setView("ads"); }
 
 // ---------- 협력 광고 ----------
+function stats(ads) {
+  return { n: ads.length, on: ads.filter(a => a.is_active).length,
+    avg: Math.round(ads.reduce((s, a) => s + a.run_days, 0) / ads.length), max: Math.max(...ads.map(a => a.run_days)) };
+}
 function renderPartner() {
-  const m = {};
-  visibleAds().filter(a => a.partner).forEach(a => {
-    const k = brandOf(a) + "|" + a.partner;
-    (m[k] ??= { brand: brandOf(a), partner: a.partner, ads: [] }).ads.push(a);
-  });
-  const rows = Object.values(m).map(g => ({ ...g,
-    n: g.ads.length, on: g.ads.filter(a => a.is_active).length,
-    avg: Math.round(g.ads.reduce((s, a) => s + a.run_days, 0) / g.ads.length),
-    max: Math.max(...g.ads.map(a => a.run_days)),
-    from: g.ads.map(startOf).sort()[0],
-    to: g.ads.some(a => a.is_active) ? "게재 중" : g.ads.map(a => a.end_date || "").sort().pop() }))
-    .sort((a, b) => b.avg - a.avg);
-  if (!rows.length) return $("#view").innerHTML = '<p class="empty">아직 협력 광고가 없어요.</p>';
-  $("#view").innerHTML = `<table><tr><th>파트너 계정</th><th>브랜드</th><th>협업 소재</th><th>게재 중</th><th>평균 게재일</th><th>최장</th><th>기간</th></tr>
-    ${rows.map(r => `<tr class="click" data-b="${esc(r.brand)}" data-p="${esc(r.partner)}"><td><b>${esc(r.partner)}</b></td><td>${esc(r.brand)}</td><td>${r.n}</td><td>${r.on}</td><td>${r.avg}일</td><td>${r.max}일</td><td>${esc(r.from)} ~ ${esc(r.to)}</td></tr>`).join("")}</table>`;
-  document.querySelectorAll("tr.click").forEach(tr => tr.onclick = () => {
-    resetFilters(); $("#fBrand").value = tr.dataset.b; $("#fText").value = tr.dataset.p; $("#fPartner").checked = true; setView("ads");
-  });
+  const ads = visibleAds().filter(a => a.partner);
+  if (!ads.length) return $("#view").innerHTML = '<p class="empty">아직 협력 광고가 없어요.</p>';
+  const tog = (m, l) => `<button class="tab ${PMODE === m ? "on" : ""}" onclick="PMODE='${m}';POPEN=null;render()">${l}</button>`;
+  const head = `<div class="per" style="padding:10px 24px 0">${tog("brand", "🏷 브랜드별")}${tog("partner", "👤 파트너 계정별")}
+    <span class="small">행을 누르면 펼쳐져요 · 썸네일을 누르면 소재 상세</span></div>`;
+  let rows, html;
+  if (PMODE === "brand") {
+    const m = {};
+    ads.forEach(a => { const b = brandOf(a); (m[b] ??= {}); (m[b][a.partner] ??= []).push(a); });
+    rows = Object.entries(m).map(([b, ps]) => { const all = Object.values(ps).flat(), st = stats(all);
+      const best = Object.entries(ps).map(([p, l]) => [p, Math.max(...l.map(a => a.run_days))]).sort((x, y) => y[1] - x[1])[0];
+      return { key: b, ps, st, np: Object.keys(ps).length, best }; }).sort((x, y) => y.st.n - x.st.n || y.st.avg - x.st.avg);
+    html = `<table><tr><th>브랜드</th><th>협업 계정</th><th>협업 소재</th><th>게재 중</th><th>평균 게재일</th><th>최장</th><th>최장수 파트너</th></tr>
+      ${rows.map(r => `<tr class="click" data-k="${esc(r.key)}"><td><b>${esc(r.key)}</b></td><td>${r.np}</td><td>${r.st.n}</td><td>${r.st.on}</td><td>${r.st.avg}일</td><td>${r.st.max}일</td><td>${esc(r.best[0])} <span class="small">${r.best[1]}일</span></td></tr>
+        ${POPEN === r.key ? `<tr class="prow"><td colspan="7">${Object.entries(r.ps).sort((x, y) => y[1].length - x[1].length).map(([p, l]) => { const st = stats(l);
+          return `<div class="pl"><b>👤 ${esc(p)}</b> <span class="small">소재 ${st.n} · 게재 중 ${st.on} · 평균 ${st.avg}일</span><div class="mini">${l.slice(0, 10).map(o => mini(o, o.is_active ? o.run_days + "일" : "종료")).join("")}</div></div>`; }).join("")}</td></tr>` : ""}`).join("")}</table>`;
+  } else {
+    const m = {};
+    ads.forEach(a => (m[a.partner] ??= []).push(a));
+    rows = Object.entries(m).map(([p, l]) => ({ key: p, l, st: stats(l), brands: [...new Set(l.map(brandOf))] }))
+      .sort((x, y) => y.brands.length - x.brands.length || y.st.avg - x.st.avg);
+    html = `<table><tr><th>파트너 계정</th><th>협업 브랜드</th><th>소재</th><th>게재 중</th><th>평균 게재일</th><th>최장</th></tr>
+      ${rows.map(r => `<tr class="click" data-k="${esc(r.key)}"><td><b>${esc(r.key)}</b></td><td>${r.brands.slice(0, 3).map(esc).join(", ")}${r.brands.length > 3 ? ` 외 ${r.brands.length - 3}개` : ""} <span class="small">(${r.brands.length})</span></td>
+        <td>${r.st.n}</td><td>${r.st.on}</td><td>${r.st.avg}일</td><td>${r.st.max}일</td></tr>
+        ${POPEN === r.key ? `<tr class="prow"><td colspan="6"><div class="mini">${r.l.sort((x, y) => y.run_days - x.run_days).slice(0, 24).map(o => mini(o, (o.is_active ? o.run_days + "일" : "종료"))).join("")}</div></td></tr>` : ""}`).join("")}</table>`;
+  }
+  $("#view").innerHTML = head + html;
+  document.querySelectorAll("tr.click").forEach(tr => tr.onclick = () => { POPEN = POPEN === tr.dataset.k ? null : tr.dataset.k; render(); });
+  bindCards();
 }
 
 // ---------- 브랜드 목록 / 브랜드 페이지 ----------
@@ -531,13 +645,36 @@ function renderBrand() {
   const nh = (SET.hidden || []).length;
   $("#view").innerHTML = `<p class="small" style="margin:10px 24px 0">브랜드를 누르면 브랜드 페이지가 열려요 · 🙈 숨기기 · ☆ 집중 감시 · 📋 일반 수집 · ✏️ 실제 브랜드 지정 (상위 200개)
       ${nh ? ` · <a href="#" onclick="SHOWHIDDEN=!SHOWHIDDEN;$('#fShowHidden').checked=SHOWHIDDEN;refreshBrandList();render();return false">${SHOWHIDDEN ? "숨긴 브랜드 다시 숨기기" : `🙈 숨긴 브랜드 ${nh}개도 보기`}</a>` : ""}</p>
-    <table><tr><th>브랜드</th><th>게재 중</th><th>🏆 위닝</th><th>🆕 오늘</th><th>누적</th><th>영상</th><th>협력</th><th>A/B/C</th><th></th></tr>
-    ${rows.map(r => `<tr class="click" data-b="${esc(r.b)}"><td><b>${{ watch: "⭐ ", brand: "📋 ", sweep: "" }[r.tier]}${esc(r.b)}</b>${isHidden(r.b) ? ' <span class="tag">🙈 숨김</span>' : ""}
+    <table><tr><th title="여러 개 골라서 하나로 합치기">합치기</th><th>브랜드</th><th>게재 중</th><th>🏆 위닝</th><th>🆕 오늘</th><th>누적</th><th>영상</th><th>협력</th><th>A/B/C</th><th></th></tr>
+    ${rows.map(r => `<tr class="click" data-b="${esc(r.b)}"><td onclick="event.stopPropagation()"><input type="checkbox" ${SELB.has(r.b) ? "checked" : ""} onchange="selBrand(${qa(r.b)},this.checked)"></td><td><b>${{ watch: "⭐ ", brand: "📋 ", sweep: "" }[r.tier]}${esc(r.b)}</b>${isHidden(r.b) ? ' <span class="tag">🙈 숨김</span>' : ""}
         ${r.g ? ` <span class="guess q">(${esc(r.g)}?)</span>` : ""}${r.pages.length > 1 || (r.pages[0] && r.pages[0] !== r.b) ? `<div class="small">${r.pages.map(esc).join(", ")}</div>` : ""}</td>
       <td>${r.on}</td><td>${r.win}</td><td>${r.nw}</td><td>${r.total}</td><td>${r.vid}</td><td>${r.partner}</td><td>${r.grades.A}/${r.grades.B}/${r.grades.C}</td>
       <td class="act" onclick="event.stopPropagation()"><button title="${isHidden(r.b) ? "숨김 해제" : "숨기기 (기록은 보관)"}" onclick="toggleHide(${qa(r.b)})">${isHidden(r.b) ? "👁" : "🙈"}</button>${r.tier === "sweep" ? `<button title="집중 감시" onclick="addWatch(${qa(r.g || r.b)},'','${""}',${qa(r.pages.join(","))})">☆</button><button title="일반 수집" onclick="addBrand(${qa(r.g || r.b)},${qa(r.pages.join(","))})">📋</button>` : ""}
         ${r.pages.length === 1 && r.tier === "sweep" ? `<button title="실제 브랜드 지정" onclick="renameAlias(${qa(r.pages[0])})">✏️</button>${r.g ? `<button title="추측 확정" onclick="confirmGuess(${qa(r.pages[0])})">✔</button>` : ""}` : ""}</td></tr>`).join("")}</table>`;
+  $("#view").insertAdjacentHTML("beforeend", `<div class="selbar" id="selbar" style="display:${SELB.size ? "flex" : "none"}"></div>`);
+  drawSelbar();
   document.querySelectorAll("tr.click").forEach(tr => tr.onclick = () => openBrand(tr.dataset.b));
+}
+function selBrand(b, on) { on ? SELB.add(b) : SELB.delete(b); drawSelbar(); }
+function drawSelbar() {
+  const bar = $("#selbar"); if (!bar) return;
+  bar.style.display = SELB.size ? "flex" : "none";
+  bar.innerHTML = `🔤 ${[...SELB].map(esc).join(", ")} <span style="margin-left:auto"></span>
+    <button onclick="mergeBrands()" ${SELB.size < 2 ? "disabled" : ""}>하나로 합치기 (${SELB.size})</button><button onclick="SELB.clear();render()">취소</button>`;
+}
+async function mergeBrands() {
+  const names = [...SELB];
+  const canon = (prompt(`이 ${names.length}개를 어떤 이름으로 합칠까요?\n(대표 이름 — 앞으로 이 이름으로 보여요)`, names[0]) || "").trim();
+  if (!canon) return;
+  const before = JSON.stringify(SET.synonyms);
+  const vars = new Set(SET.synonyms[canon] || []);
+  for (const n of names) {
+    if (n !== canon) vars.add(n);
+    if (SET.synonyms[n] && n !== canon) { SET.synonyms[n].forEach(v => vars.add(v)); delete SET.synonyms[n]; }
+  }
+  SET.synonyms[canon] = [...vars];
+  if (await saveSettings(`브랜드 합치기: ${names.join(", ")} → ${canon}`)) { SELB.clear(); render(); }
+  else SET.synonyms = JSON.parse(before);
 }
 function openBrand(b) { BRAND = b; closeModal(); setView("brandpage"); }
 function renderBrandPage() {
@@ -550,9 +687,11 @@ function renderBrandPage() {
   const since = (() => { const d = new Date(TODAY + "T00:00:00"); d.setDate(d.getDate() - 30); return d.toISOString().slice(0, 10); })();
   const ev = {};
   ads.forEach(a => {
-    if ((a.first_seen || "") >= since) (ev[a.first_seen] ??= { n: [], e: [] }).n.push(a);
-    if (!a.is_active && (a.end_date || "") >= since) (ev[a.end_date] ??= { n: [], e: [] }).e.push(a);
+    if ((a.first_seen || "") >= since) (ev[a.first_seen] ??= { n: [], e: [], r: [] }).n.push(a);
+    if (!a.is_active && (a.end_date || "") >= since) (ev[a.end_date] ??= { n: [], e: [], r: [] }).e.push(a);
+    (a.history || []).filter(x => x.e === "resume" && x.d >= since).forEach(x => (ev[x.d] ??= { n: [], e: [], r: [] }).r.push(a));
   });
+  const via = {}; ads.forEach(a => { const r = resolve(a); const k = r.ch ? `${r.ch}` : (norm(a.page_name) === norm(BRAND) || r.how === "tier") ? "공식·감시 계정" : a.page_name; via[k] = (via[k] || 0) + 1; });
   const days = Object.keys(ev).sort().reverse();
   const partners = {}; ads.filter(a => a.partner).forEach(a => partners[a.partner] = (partners[a.partner] || 0) + 1);
   const chs = {}; ads.forEach(a => a.channel && (chs[a.channel] = (chs[a.channel] || 0) + 1));
@@ -568,10 +707,12 @@ function renderBrandPage() {
       <div><b>${Object.keys(partners).length}</b>협력 계정</div>${Object.entries(chs).map(([c, n]) => `<div><b>${n}</b>${esc(c)}</div>`).join("")}</div>
     <div class="panel"><h3>💬 자주 쓰는 카피 키워드</h3><div class="kwc">${kw.map(([w, n]) => `<span onclick="resetFilters();$('#fBrand').value=${qa(BRAND)};$('#fText').value=${qa(w)};setView('ads')">${esc(w)}<i>${n}</i></span>`).join("") || '<span class="small">-</span>'}</div>
       ${Object.keys(appeal).length ? `<h3 style="margin-top:12px">🎯 주력 소구점 (AI)</h3><div class="kwc">${Object.entries(appeal).sort((x, y) => y[1] - x[1]).slice(0, 12).map(([w, n]) => `<span>${esc(w)}<i>${n}</i></span>`).join("")}</div>` : ""}
+      ${Object.keys(via).length > 1 ? `<h3 style="margin-top:12px">📣 광고를 돌린 계정</h3><div class="kwc">${Object.entries(via).sort((x, y) => y[1] - x[1]).map(([w, n]) => `<span>${esc(w)}<i>${n}</i></span>`).join("")}</div>` : ""}
       ${Object.keys(partners).length ? `<h3 style="margin-top:12px">🤝 협력 계정</h3><div class="kwc">${Object.entries(partners).sort((x, y) => y[1] - x[1]).map(([w, n]) => `<span>${esc(w)}<i>${n}</i></span>`).join("")}</div>` : ""}</div>
     <div class="panel"><h3>🏆 위닝 소재</h3><div class="mini">${on.filter(isWin).sort((x, y) => y.run_days - x.run_days).slice(0, 16).map(o => mini(o, o.run_days + "일")).join("") || '<span class="small">아직 없음</span>'}</div></div>
     <div class="panel"><h3>🗓 최근 30일 타임라인</h3><div class="tl">${days.map(d => `<div><div class="d">${d}</div>
       ${ev[d].n.length ? `<div class="small">🆕 새 광고 ${ev[d].n.length}개</div><div class="mini">${ev[d].n.slice(0, 12).map(o => mini(o, "NEW")).join("")}</div>` : ""}
+      ${ev[d].r.length ? `<div class="small">🔁 재개 ${ev[d].r.length}개</div><div class="mini">${ev[d].r.slice(0, 12).map(o => mini(o, "🔁")).join("")}</div>` : ""}
       ${ev[d].e.length ? `<div class="small">🪦 종료 ${ev[d].e.length}개</div><div class="mini">${ev[d].e.slice(0, 12).map(o => mini(o, o.run_days + "일")).join("")}</div>` : ""}</div>`).join("") || '<span class="small">최근 30일 변화 없음</span>'}</div></div>
     <div class="panel"><h3>📁 전체 소재 (${ads.length})</h3><div class="mini">${ads.slice(0, 60).map(o => mini(o, o.is_active ? o.run_days + "일" : "종료")).join("")}</div>
       ${ads.length > 60 ? `<p><a href="#" onclick="resetFilters();$('#fBrand').value=${qa(BRAND)};setView('ads');return false">전체 보기 →</a></p>` : ""}</div>
@@ -592,7 +733,11 @@ async function gh(path, opts = {}) {
   if (!r.ok && r.status !== 204) throw new Error(`GitHub ${r.status}: ${(await r.text()).slice(0, 120)}`);
   return r.status === 204 ? null : r.json();
 }
-function fillSet() { for (const k of ["watch", "brands", "keywords", "blocked_pages", "hidden"]) SET[k] ??= []; SET.aliases ??= {}; }
+function fillSet() {
+  for (const k of ["watch", "brands", "keywords", "blocked_pages", "hidden", "trend_hidden"]) SET[k] ??= [];
+  for (const k of ["aliases", "synonyms", "channels", "ad_brands"]) SET[k] ??= {};
+  resetBrand();
+}
 async function loadSettings() {
   try {
     if (token()) {
@@ -605,16 +750,18 @@ async function loadSettings() {
   fillSet();
 }
 async function saveSettings(msg) {
+  resetBrand();
   if (!token()) { alert("⚙️ 수사 설정 탭에서 GitHub 키를 먼저 등록해주세요."); setView("settings"); return false; }
   for (let i = 0; i < 2; i++) {
     try {
       const r = await gh("/contents/docs/settings.json", { method: "PUT", body: JSON.stringify({
         message: "⚙️ " + msg, content: u8b64(JSON.stringify(SET, null, 1)), sha: SHA, branch: "main" }) });
-      SHA = r.content.sha; refreshBrandList(); return true;
+      SHA = r.content.sha; resetBrand(); refreshBrandList(); return true;
     } catch (e) {
       if (i === 0 && /409|422/.test(e.message)) { const cur = SET; await loadSettings();
-        for (const k of ["watch", "brands", "keywords", "blocked_pages", "hidden"]) SET[k] = mergeList(SET[k] || [], cur[k] || []);
-        SET.aliases = { ...SET.aliases, ...cur.aliases }; continue; }
+        for (const k of ["watch", "brands", "keywords", "blocked_pages", "hidden", "trend_hidden"]) SET[k] = mergeList(SET[k] || [], cur[k] || []);
+        for (const k of ["aliases", "synonyms", "channels", "ad_brands"]) SET[k] = { ...(SET[k] || {}), ...(cur[k] || {}) };
+        fillSet(); continue; }
       alert("저장 실패: " + e.message); return false;
     }
   }
@@ -622,6 +769,31 @@ async function saveSettings(msg) {
 const keyOf = x => typeof x === "string" ? x : x.name;
 const mergeList = (a, b) => { const m = new Map(); [...a, ...b].forEach(x => m.set(keyOf(x), x)); return [...m.values()]; };
 
+async function addSyn(c, vs) {
+  c = (c || "").trim(); if (!c) return;
+  const list = (vs || "").split(/[,、]/).map(x => x.trim()).filter(x => x && x !== c);
+  const before = JSON.stringify(SET.synonyms);
+  SET.synonyms[c] = [...new Set([...(SET.synonyms[c] || []), ...list])];
+  if (await saveSettings(`브랜드 동의어: ${c} ← ${list.join(", ")}`)) render(); else SET.synonyms = JSON.parse(before);
+}
+async function removeSyn(c) {
+  const before = JSON.stringify(SET.synonyms); delete SET.synonyms[c];
+  if (await saveSettings(`브랜드 동의어 해제: ${c}`)) render(); else SET.synonyms = JSON.parse(before);
+}
+async function addChannel(acc, l) {
+  acc = (acc || "").trim(); l = (l || "").trim(); if (!acc || !l) return alert("계정명과 표시 이름을 모두 입력해주세요.");
+  SET.channels[acc] = l;
+  if (await saveSettings(`채널 계정: ${acc} → ${l}`)) render(); else delete SET.channels[acc];
+}
+async function removeChannel(acc) {
+  const l = SET.channels[acc]; delete SET.channels[acc];
+  if (await saveSettings(`채널 계정 해제: ${acc}`)) render(); else SET.channels[acc] = l;
+}
+async function hideAllSuggest() {
+  const add = TREND_SUGGEST.filter(w => !SET.trend_hidden.includes(w));
+  SET.trend_hidden.push(...add);
+  if (await saveSettings(`트렌드 키워드 숨김: ${add.join(", ")}`)) render(); else SET.trend_hidden = SET.trend_hidden.filter(w => !add.includes(w));
+}
 async function toggleHide(name) {
   if (!name) return;
   const was = isHidden(name);
@@ -775,6 +947,24 @@ function renderSettings() {
       <p>이 검색어로 일본에서 광고하는 모든 광고주를 수집해요. 숫자는 최근 전체 수사에서 잡힌 일본어 광고 수.</p>
       <div class="chips">${SET.keywords.map(k => chip(k + (hits[k] !== undefined ? ` · ${hits[k]}` : ""), `removeKeyword(${qa(k)})`)).join("")}</div>
       <input id="kw" placeholder="새 키워드 (예: 美白)" onkeydown="if(event.key==='Enter')addKeyword(this.value)"> <button class="btn" onclick="addKeyword($('#kw').value)">추가</button>
+    </div>
+    <div class="panel"><h3>🔤 브랜드 동의어 (${Object.keys(SET.synonyms).length})</h3>
+      <p>표기가 달라도 같은 브랜드로 묶어요. 광고 문구에 이 표기가 나오면 다른 계정 광고도 이 브랜드로 모여요. 🏷 브랜드 탭에서 체크해서 합칠 수도 있어요.</p>
+      <div class="chips">${Object.entries(SET.synonyms).map(([c, vs]) => chip(`${c} ← ${vs.join(", ")}`, `removeSyn(${qa(c)})`)).join("") || '<span class="small">없음</span>'}</div>
+      <input id="synC" placeholder="대표 이름 (예: Anua)" style="width:22%"> <input id="synV" placeholder="다른 표기, 쉼표로 (예: ANUA, アヌア, 아누아)" style="width:46%">
+      <button class="btn" onclick="addSyn($('#synC').value,$('#synV').value)">추가</button>
+    </div>
+    <div class="panel"><h3>🛒 채널 계정 (${Object.keys(SET.channels).length})</h3>
+      <p>싱글원처럼 플랫폼 이름으로 여러 브랜드 광고를 돌리는 계정이에요. 광고마다 브랜드를 찾아 <b>브랜드 (싱글원)</b>으로 표시하고, 그 브랜드에 묶어요.</p>
+      <div class="chips">${Object.entries(SET.channels).map(([acc, l]) => chip(`${acc} → ${l}`, `removeChannel(${qa(acc)})`)).join("") || '<span class="small">없음</span>'}</div>
+      <input id="chA" placeholder="광고 계정명 (예: Qoo10 Japan)" style="width:30%"> <input id="chL" placeholder="표시 이름 (예: 싱글원)" style="width:22%">
+      <button class="btn" onclick="addChannel($('#chA').value,$('#chL').value)">추가</button>
+    </div>
+    <div class="panel"><h3>📈 트렌드 제외 키워드 (${SET.trend_hidden.length})</h3>
+      <p>카피 트렌드·브랜드 페이지 키워드에서 빠져요 (검색에는 그대로 걸려요). 트렌드 화면에서 키워드를 눌러도 숨길 수 있어요.</p>
+      <div class="chips">${SET.trend_hidden.map(w => chip(w, `unhideKw(${qa(w)})`)).join("") || '<span class="small">없음</span>'}</div>
+      ${TREND_SUGGEST.filter(w => !SET.trend_hidden.includes(w)).length ? `<p>추천 (누르면 추가): ${TREND_SUGGEST.filter(w => !SET.trend_hidden.includes(w)).map(w => `<button class="btn sub" style="padding:3px 9px;margin:2px" onclick="hideKw(${qa(w)})">+ ${esc(w)}</button>`).join("")}
+        <button class="btn" style="padding:3px 9px;margin:2px" onclick="hideAllSuggest()">전부 추가</button></p>` : ""}
     </div>
     <div class="panel"><h3>🙈 숨긴 브랜드 (${SET.hidden.length})</h3>
       <p>화면에서만 숨겨요. 수집과 원본 저장은 계속돼서 언제든 ✕로 다시 볼 수 있어요.</p>

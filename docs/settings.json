@@ -320,5 +320,18 @@
  },
  "hidden": [
   "Aprilskin Japan"
- ]
+ ],
+ "channels": {
+  "Qoo10 Japan": "싱글원"
+ },
+ "synonyms": {
+  "Anua": [
+   "ANUA",
+   "アヌア",
+   "아누아",
+   "Anua Japan"
+  ]
+ },
+ "trend_hidden": [],
+ "ad_brands": {}
 }

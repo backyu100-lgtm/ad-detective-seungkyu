@@ -44,9 +44,10 @@ def load_cfg() -> dict:
 def load_settings() -> dict:
     p = Path("docs/settings.json")
     s = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
-    for k in ["watch", "brands", "keywords", "blocked_pages", "hidden"]:
+    for k in ["watch", "brands", "keywords", "blocked_pages", "hidden", "trend_hidden"]:
         s.setdefault(k, [])
-    s.setdefault("aliases", {})
+    for k in ["aliases", "synonyms", "channels", "ad_brands"]:
+        s.setdefault(k, {})
     return s
 
 
@@ -325,6 +326,7 @@ def export(db: dict, cfg: dict, today: str, log: dict):
     win = cfg["report"]["winning_days"]
     rows = []
     for r in db.values():
+        store.init_history(r)
         if r.get("partner") and (r["partner"] or "").lower() == (r.get("page_name") or "").lower():
             r["partner"] = None          # 자기 자신이 파트너로 잡힌 예전 기록 정리
         d = store.run_days(r, today)
@@ -332,7 +334,8 @@ def export(db: dict, cfg: dict, today: str, log: dict):
             "id", "brand", "source", "keywords", "page_name", "start_date", "end_date", "first_seen",
             "last_seen", "is_active", "partner", "collation_count", "body", "title", "cta", "ad_url",
             "thumb", "files", "media_type", "media_count", "display_format", "duration", "accounts",
-            "link_url", "link_caption", "channel", "kw", "cats", "dhash", "analysis", "analysis_claude", "platforms"]} | {"run_days": d})
+            "link_url", "link_caption", "channel", "kw", "cats", "dhash", "analysis", "analysis_claude", "platforms",
+            "history", "collation_id"]} | {"run_days": d, "active_days": store.active_days(r, today)})
     week_ago = (datetime.fromisoformat(today) - timedelta(days=7)).date().isoformat()
     summary = {
         "new_today": sum(1 for r in rows if r["first_seen"] == today),

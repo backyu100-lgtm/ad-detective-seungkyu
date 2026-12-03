@@ -468,40 +468,22 @@
   "partner": "ogura_yuuna1013"
  },
  {
-  "id": "1101545956268598",
-  "raw_page_name": "パーフェクトワンフォーカス",
-  "snap_page_name": "rincos_room",
+  "id": "1059398027177555",
+  "raw_page_name": "Dr.Reju-All JAPAN",
+  "snap_page_name": "yonyon_kr_jp",
   "snap_current_page_name": null,
   "byline": null,
   "branded_content": {
-   "page_id": "103739975381777",
+   "page_id": "802962859572184",
    "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/perfectone.focus/",
-   "page_name": "パーフェクトワンフォーカス"
+   "page_profile_uri": "https://www.facebook.com/61582291898039/",
+   "page_name": "Dr.Reju-All JAPAN"
   },
   "accounts": [
-   "パーフェクトワンフォーカス",
-   "rincos_room"
+   "Dr.Reju-All JAPAN",
+   "yonyon_kr_jp"
   ],
-  "partner": "rincos_room"
- },
- {
-  "id": "1138606425638616",
-  "raw_page_name": "Shabon cosme",
-  "snap_page_name": "Shabon cosme",
-  "snap_current_page_name": null,
-  "byline": "",
-  "branded_content": {
-   "page_id": "100213732027223",
-   "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/100070984683903/",
-   "page_name": "Anua Japan"
-  },
-  "accounts": [
-   "Shabon cosme",
-   "Anua Japan"
-  ],
-  "partner": "Anua Japan"
+  "partner": "yonyon_kr_jp"
  },
  {
   "id": "2179533279616304",
@@ -538,5 +520,23 @@
    "こーき20代男子の垢抜け美容"
   ],
   "partner": "こーき20代男子の垢抜け美容"
+ },
+ {
+  "id": "2316332345903547",
+  "raw_page_name": "Celladix Japan",
+  "snap_page_name": "Senka beauty",
+  "snap_current_page_name": null,
+  "byline": null,
+  "branded_content": {
+   "page_id": "117147561350574",
+   "page_is_deleted": false,
+   "page_profile_uri": "https://www.facebook.com/100092565452311/",
+   "page_name": "Celladix Japan"
+  },
+  "accounts": [
+   "Celladix Japan",
+   "Senka beauty"
+  ],
+  "partner": "Senka beauty"
  }
 ]

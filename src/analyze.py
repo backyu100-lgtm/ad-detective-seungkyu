@@ -97,18 +97,28 @@ def _gemini(frames: list[str], text: str, cfg: dict) -> str:
     parts.append({"text": text})
     body = {"contents": [{"parts": parts}],
             "generationConfig": {"responseMimeType": "application/json", "temperature": 0.4}}
-    for attempt in range(3):          # 무료 등급 속도 제한(429) 대비 재시도
-        r = requests.post(url, json=body, timeout=120,
-                          headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]})
-        if r.status_code == 429:
-            time.sleep(30 * (attempt + 1))
+    # 429(한도)·503(구글 서버 바쁨)·응답 지연은 점점 길게 기다리며 재시도 (가벼운 모델로는 바꾸지 않음)
+    for attempt in range(5):
+        wait = 30 * (attempt + 1)
+        try:
+            r = requests.post(url, json=body, timeout=180,
+                              headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]})
+        except requests.exceptions.Timeout:
+            print(f"    ⏳ Gemini 응답 지연 — {wait}초 뒤 다시", flush=True)
+            time.sleep(wait)
+            continue
+        if r.status_code in (429, 503):
+            if r.status_code == 429 and re.search(r"PerDay|per day", r.text, re.I):
+                raise RuntimeError("Gemini 무료 하루 한도 소진 — 다음 실행 때 다시")
+            print(f"    ⏳ Gemini {'바쁨(503)' if r.status_code == 503 else '한도(429)'} — {wait}초 뒤 다시", flush=True)
+            time.sleep(wait)
             continue
         r.raise_for_status()
         cands = r.json().get("candidates") or []
         if not cands:
             return ""
         return "".join(p.get("text", "") for p in cands[0].get("content", {}).get("parts", []))
-    return ""
+    raise RuntimeError("Gemini가 계속 바빠요 — 다음 실행 때 다시")
 
 
 def _claude(frames: list[str], text: str, cfg: dict) -> str:

@@ -256,16 +256,23 @@ def analyze_all(db: dict, cfg: dict, today: str):
         todo = [r for r in db.values() if not r.get("analysis") and r.get("frames")
                 and store.run_days(r, today) >= cfg["analysis"]["min_run_days"]]
         todo.sort(key=lambda r: (r.get("source") != "watch", -store.run_days(r, today)))
+        busy = 0
         for rec in todo[: cfg["analysis"]["max_per_run"]]:
             try:
                 res = analyze(rec, store.run_days(rec, today), cfg)
+                busy = 0
                 if res:
                     rec["analysis"] = res
                     rec["analyzed_on"] = today
-                    print(f"🧠 분석 완료 {rec['brand']} {rec['id']} → {res.get('grade')}")
+                    print(f"🧠 분석 완료 {rec['brand']} {rec['id']} → {res.get('grade')}", flush=True)
             except Exception as e:
-                print(f"  ! 분석 실패 {rec['id']}: {e}")
-            time.sleep(2)          # 무료 등급 속도 제한 여유 (429면 analyze 안에서 재시도)
+                print(f"  ! 분석 실패 {rec['id']}: {e}", flush=True)
+                if "하루 한도" in str(e) or "계속 바빠요" in str(e):
+                    busy += 1
+                    if busy >= 2:   # 구글이 계속 바쁘면 오늘은 멈추고 남은 건 다음 실행 때
+                        print("  ⛔ Gemini가 계속 바빠서 오늘 분석은 여기까지 — 남은 소재는 다음 실행 때 이어서", flush=True)
+                        break
+            time.sleep(5)          # 무료 등급 속도 제한 여유 (429·503이면 analyze 안에서 재시도)
         store.save(db)
     else:
         print(f"⚠ {key} 없음 → AI 분석 건너뜀")

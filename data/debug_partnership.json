@@ -54,6 +54,24 @@
   "partner": "moin.korea"
  },
  {
+  "id": "1174255765135672",
+  "raw_page_name": "Dr.Reju-All JAPAN",
+  "snap_page_name": "mire_k_23",
+  "snap_current_page_name": null,
+  "byline": null,
+  "branded_content": {
+   "page_id": "802962859572184",
+   "page_is_deleted": false,
+   "page_profile_uri": "https://www.facebook.com/61582291898039/",
+   "page_name": "Dr.Reju-All JAPAN"
+  },
+  "accounts": [
+   "Dr.Reju-All JAPAN",
+   "mire_k_23"
+  ],
+  "partner": "mire_k_23"
+ },
+ {
   "id": "898177240024590",
   "raw_page_name": "Dr.Reju-All JAPAN",
   "snap_page_name": "erika.mu_korea",
@@ -142,24 +160,6 @@
    "Mayuka Shimizu"
   ],
   "partner": "Mayuka Shimizu"
- },
- {
-  "id": "1174255765135672",
-  "raw_page_name": "Dr.Reju-All JAPAN",
-  "snap_page_name": "mire_k_23",
-  "snap_current_page_name": null,
-  "byline": null,
-  "branded_content": {
-   "page_id": "802962859572184",
-   "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/61582291898039/",
-   "page_name": "Dr.Reju-All JAPAN"
-  },
-  "accounts": [
-   "Dr.Reju-All JAPAN",
-   "mire_k_23"
-  ],
-  "partner": "mire_k_23"
  },
  {
   "id": "1198046695984322",
@@ -288,24 +288,6 @@
   "partner": "みみみ"
  },
  {
-  "id": "2288167528629141",
-  "raw_page_name": "Dr.Reju-All JAPAN",
-  "snap_page_name": "Yunpeach",
-  "snap_current_page_name": null,
-  "byline": null,
-  "branded_content": {
-   "page_id": "802962859572184",
-   "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/61582291898039/",
-   "page_name": "Dr.Reju-All JAPAN"
-  },
-  "accounts": [
-   "Dr.Reju-All JAPAN",
-   "Yunpeach"
-  ],
-  "partner": "Yunpeach"
- },
- {
   "id": "3650060535149181",
   "raw_page_name": "Dr.Reju-All JAPAN",
   "snap_page_name": "kayohada",
@@ -322,6 +304,24 @@
    "kayohada"
   ],
   "partner": "kayohada"
+ },
+ {
+  "id": "2288167528629141",
+  "raw_page_name": "Dr.Reju-All JAPAN",
+  "snap_page_name": "Yunpeach",
+  "snap_current_page_name": null,
+  "byline": null,
+  "branded_content": {
+   "page_id": "802962859572184",
+   "page_is_deleted": false,
+   "page_profile_uri": "https://www.facebook.com/61582291898039/",
+   "page_name": "Dr.Reju-All JAPAN"
+  },
+  "accounts": [
+   "Dr.Reju-All JAPAN",
+   "Yunpeach"
+  ],
+  "partner": "Yunpeach"
  },
  {
   "id": "29136269262732177",
@@ -360,6 +360,24 @@
   "partner": "kaz.vx1"
  },
  {
+  "id": "1157997237163163",
+  "raw_page_name": "Dr.Reju-All JAPAN",
+  "snap_page_name": "kayohada",
+  "snap_current_page_name": null,
+  "byline": null,
+  "branded_content": {
+   "page_id": "802962859572184",
+   "page_is_deleted": false,
+   "page_profile_uri": "https://www.facebook.com/61582291898039/",
+   "page_name": "Dr.Reju-All JAPAN"
+  },
+  "accounts": [
+   "Dr.Reju-All JAPAN",
+   "kayohada"
+  ],
+  "partner": "kayohada"
+ },
+ {
   "id": "1128141313399149",
   "raw_page_name": "Dr.Reju-All JAPAN",
   "snap_page_name": "Shu watanabe",
@@ -396,60 +414,6 @@
   "partner": "박유깅 페이지"
  },
  {
-  "id": "1473911311594055",
-  "raw_page_name": "Dr.Reju-All JAPAN",
-  "snap_page_name": "mio_study.kr",
-  "snap_current_page_name": null,
-  "byline": null,
-  "branded_content": {
-   "page_id": "802962859572184",
-   "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/61582291898039/",
-   "page_name": "Dr.Reju-All JAPAN"
-  },
-  "accounts": [
-   "Dr.Reju-All JAPAN",
-   "mio_study.kr"
-  ],
-  "partner": "mio_study.kr"
- },
- {
-  "id": "1157997237163163",
-  "raw_page_name": "Dr.Reju-All JAPAN",
-  "snap_page_name": "kayohada",
-  "snap_current_page_name": null,
-  "byline": null,
-  "branded_content": {
-   "page_id": "802962859572184",
-   "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/61582291898039/",
-   "page_name": "Dr.Reju-All JAPAN"
-  },
-  "accounts": [
-   "Dr.Reju-All JAPAN",
-   "kayohada"
-  ],
-  "partner": "kayohada"
- },
- {
-  "id": "2819357781793480",
-  "raw_page_name": "Dr.Reju-All JAPAN",
-  "snap_page_name": "斉藤郁美-saito IKUMI",
-  "snap_current_page_name": null,
-  "byline": null,
-  "branded_content": {
-   "page_id": "802962859572184",
-   "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/61582291898039/",
-   "page_name": "Dr.Reju-All JAPAN"
-  },
-  "accounts": [
-   "Dr.Reju-All JAPAN",
-   "斉藤郁美-saito IKUMI"
-  ],
-  "partner": "斉藤郁美-saito IKUMI"
- },
- {
   "id": "2103258853639051",
   "raw_page_name": "Dr.Reju-All JAPAN",
   "snap_page_name": "望月拓未",
@@ -468,9 +432,9 @@
   "partner": "望月拓未"
  },
  {
-  "id": "1905389490457735",
+  "id": "1473911311594055",
   "raw_page_name": "Dr.Reju-All JAPAN",
-  "snap_page_name": "Yunpeach",
+  "snap_page_name": "mio_study.kr",
   "snap_current_page_name": null,
   "byline": null,
   "branded_content": {
@@ -481,9 +445,9 @@
   },
   "accounts": [
    "Dr.Reju-All JAPAN",
-   "Yunpeach"
+   "mio_study.kr"
   ],
-  "partner": "Yunpeach"
+  "partner": "mio_study.kr"
  },
  {
   "id": "1154545540455988",
@@ -504,39 +468,75 @@
   "partner": "_palpal_88"
  },
  {
-  "id": "1138606425638616",
-  "raw_page_name": "Shabon cosme",
-  "snap_page_name": "Shabon cosme",
-  "snap_current_page_name": null,
-  "byline": "",
-  "branded_content": {
-   "page_id": "100213732027223",
-   "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/100070984683903/",
-   "page_name": "Anua Japan"
-  },
-  "accounts": [
-   "Shabon cosme",
-   "Anua Japan"
-  ],
-  "partner": "Anua Japan"
- },
- {
-  "id": "1491830675609475",
-  "raw_page_name": "ナンバーズイン numbuzin",
-  "snap_page_name": "jiyu_ollife",
+  "id": "2819357781793480",
+  "raw_page_name": "Dr.Reju-All JAPAN",
+  "snap_page_name": "斉藤郁美-saito IKUMI",
   "snap_current_page_name": null,
   "byline": null,
   "branded_content": {
-   "page_id": "104576071511556",
+   "page_id": "802962859572184",
    "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/numbuzinJP/",
-   "page_name": "ナンバーズイン numbuzin"
+   "page_profile_uri": "https://www.facebook.com/61582291898039/",
+   "page_name": "Dr.Reju-All JAPAN"
   },
   "accounts": [
-   "ナンバーズイン numbuzin",
-   "jiyu_ollife"
+   "Dr.Reju-All JAPAN",
+   "斉藤郁美-saito IKUMI"
   ],
-  "partner": "jiyu_ollife"
+  "partner": "斉藤郁美-saito IKUMI"
+ },
+ {
+  "id": "2903201463406319",
+  "raw_page_name": "P.calm_Japan",
+  "snap_page_name": "usakuma_channel",
+  "snap_current_page_name": null,
+  "byline": null,
+  "branded_content": {
+   "page_id": "134890366364306",
+   "page_is_deleted": false,
+   "page_profile_uri": "https://www.facebook.com/61550677667056/",
+   "page_name": "P.calm_Japan"
+  },
+  "accounts": [
+   "P.calm_Japan",
+   "usakuma_channel"
+  ],
+  "partner": "usakuma_channel"
+ },
+ {
+  "id": "1528699852402228",
+  "raw_page_name": "P.calm_Japan",
+  "snap_page_name": "usakuma_channel",
+  "snap_current_page_name": null,
+  "byline": "",
+  "branded_content": {
+   "page_id": "134890366364306",
+   "page_is_deleted": false,
+   "page_profile_uri": "https://www.facebook.com/61550677667056/",
+   "page_name": "P.calm_Japan"
+  },
+  "accounts": [
+   "P.calm_Japan",
+   "usakuma_channel"
+  ],
+  "partner": "usakuma_channel"
+ },
+ {
+  "id": "1149520844236477",
+  "raw_page_name": "P.calm_Japan",
+  "snap_page_name": "usakuma_channel",
+  "snap_current_page_name": null,
+  "byline": null,
+  "branded_content": {
+   "page_id": "134890366364306",
+   "page_is_deleted": false,
+   "page_profile_uri": "https://www.facebook.com/61550677667056/",
+   "page_name": "P.calm_Japan"
+  },
+  "accounts": [
+   "P.calm_Japan",
+   "usakuma_channel"
+  ],
+  "partner": "usakuma_channel"
  }
 ]

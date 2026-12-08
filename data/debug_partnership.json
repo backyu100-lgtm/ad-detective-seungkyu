@@ -486,57 +486,57 @@
   "partner": "斉藤郁美-saito IKUMI"
  },
  {
-  "id": "2903201463406319",
-  "raw_page_name": "P.calm_Japan",
-  "snap_page_name": "usakuma_channel",
+  "id": "1491830675609475",
+  "raw_page_name": "ナンバーズイン numbuzin",
+  "snap_page_name": "jiyu_ollife",
   "snap_current_page_name": null,
   "byline": null,
   "branded_content": {
-   "page_id": "134890366364306",
+   "page_id": "104576071511556",
    "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/61550677667056/",
-   "page_name": "P.calm_Japan"
+   "page_profile_uri": "https://www.facebook.com/numbuzinJP/",
+   "page_name": "ナンバーズイン numbuzin"
   },
   "accounts": [
-   "P.calm_Japan",
-   "usakuma_channel"
+   "ナンバーズイン numbuzin",
+   "jiyu_ollife"
   ],
-  "partner": "usakuma_channel"
+  "partner": "jiyu_ollife"
  },
  {
-  "id": "1528699852402228",
-  "raw_page_name": "P.calm_Japan",
-  "snap_page_name": "usakuma_channel",
-  "snap_current_page_name": null,
-  "byline": "",
-  "branded_content": {
-   "page_id": "134890366364306",
-   "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/61550677667056/",
-   "page_name": "P.calm_Japan"
-  },
-  "accounts": [
-   "P.calm_Japan",
-   "usakuma_channel"
-  ],
-  "partner": "usakuma_channel"
- },
- {
-  "id": "1149520844236477",
-  "raw_page_name": "P.calm_Japan",
-  "snap_page_name": "usakuma_channel",
+  "id": "1173248522119867",
+  "raw_page_name": "フィー fwee",
+  "snap_page_name": "広島スタログ",
   "snap_current_page_name": null,
   "byline": null,
   "branded_content": {
-   "page_id": "134890366364306",
+   "page_id": "100268698985514",
    "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/61550677667056/",
-   "page_name": "P.calm_Japan"
+   "page_profile_uri": "https://www.facebook.com/fweeJP/",
+   "page_name": "フィー fwee"
   },
   "accounts": [
-   "P.calm_Japan",
-   "usakuma_channel"
+   "フィー fwee",
+   "広島スタログ"
   ],
-  "partner": "usakuma_channel"
+  "partner": "広島スタログ"
+ },
+ {
+  "id": "1669802351292271",
+  "raw_page_name": "ナンバーズイン numbuzin",
+  "snap_page_name": "さと",
+  "snap_current_page_name": null,
+  "byline": null,
+  "branded_content": {
+   "page_id": "104576071511556",
+   "page_is_deleted": false,
+   "page_profile_uri": "https://www.facebook.com/numbuzinJP/",
+   "page_name": "ナンバーズイン numbuzin"
+  },
+  "accounts": [
+   "ナンバーズイン numbuzin",
+   "さと"
+  ],
+  "partner": "さと"
  }
 ]

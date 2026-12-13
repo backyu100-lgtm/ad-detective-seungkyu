@@ -468,75 +468,75 @@
   "partner": "onikorea1"
  },
  {
-  "id": "2226399504580354",
-  "raw_page_name": "レノア / Lenor",
-  "snap_page_name": "kaho.skincare",
+  "id": "3423805267811004",
+  "raw_page_name": "Dr.Reju-All JAPAN",
+  "snap_page_name": "watashinohitorigoto0104",
   "snap_current_page_name": null,
   "byline": null,
   "branded_content": {
-   "page_id": "1502717556652727",
+   "page_id": "802962859572184",
    "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/Lenor.Japan/",
-   "page_name": "レノア / Lenor"
+   "page_profile_uri": "https://www.facebook.com/61582291898039/",
+   "page_name": "Dr.Reju-All JAPAN"
   },
   "accounts": [
-   "レノア / Lenor",
-   "kaho.skincare"
+   "Dr.Reju-All JAPAN",
+   "watashinohitorigoto0104"
   ],
-  "partner": "kaho.skincare"
+  "partner": "watashinohitorigoto0104"
  },
  {
-  "id": "2449226805815244",
-  "raw_page_name": "コーセー ／ KOSÉ",
-  "snap_page_name": "yukita_1110",
+  "id": "1884330942700020",
+  "raw_page_name": "Anua Japan",
+  "snap_page_name": "Shiiii0125",
   "snap_current_page_name": null,
   "byline": null,
   "branded_content": {
-   "page_id": "102418998189373",
+   "page_id": "100213732027223",
    "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/koseofficial.jp/",
-   "page_name": "コーセー ／ KOSÉ"
+   "page_profile_uri": "https://www.facebook.com/100070984683903/",
+   "page_name": "Anua Japan"
   },
   "accounts": [
-   "コーセー ／ KOSÉ",
-   "yukita_1110"
+   "Anua Japan",
+   "Shiiii0125"
   ],
-  "partner": "yukita_1110"
+  "partner": "Shiiii0125"
  },
  {
-  "id": "1178386274738122",
-  "raw_page_name": "コーセー ／ KOSÉ",
-  "snap_page_name": "saaya_mizuno",
+  "id": "1717387966566298",
+  "raw_page_name": "Anua Japan",
+  "snap_page_name": "neo_beauty__",
   "snap_current_page_name": null,
   "byline": null,
   "branded_content": {
-   "page_id": "102418998189373",
+   "page_id": "100213732027223",
    "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/koseofficial.jp/",
-   "page_name": "コーセー ／ KOSÉ"
+   "page_profile_uri": "https://www.facebook.com/100070984683903/",
+   "page_name": "Anua Japan"
   },
   "accounts": [
-   "コーセー ／ KOSÉ",
-   "saaya_mizuno"
+   "Anua Japan",
+   "neo_beauty__"
   ],
-  "partner": "saaya_mizuno"
+  "partner": "neo_beauty__"
  },
  {
-  "id": "1002432159237579",
-  "raw_page_name": "Shiseido Group 資生堂",
-  "snap_page_name": "Omni_saya_shiseido",
+  "id": "1436074448430782",
+  "raw_page_name": "ナンバーズイン numbuzin",
+  "snap_page_name": "2__ni_na__7",
   "snap_current_page_name": null,
   "byline": null,
   "branded_content": {
-   "page_id": "548424035180811",
+   "page_id": "104576071511556",
    "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/shiseido.corporate/",
-   "page_name": "Shiseido Group 資生堂"
+   "page_profile_uri": "https://www.facebook.com/numbuzinJP/",
+   "page_name": "ナンバーズイン numbuzin"
   },
   "accounts": [
-   "Shiseido Group 資生堂",
-   "Omni_saya_shiseido"
+   "ナンバーズイン numbuzin",
+   "2__ni_na__7"
   ],
-  "partner": "Omni_saya_shiseido"
+  "partner": "2__ni_na__7"
  }
 ]

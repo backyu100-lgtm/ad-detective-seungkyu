@@ -468,75 +468,75 @@
   "partner": "おつぐいるぎ"
  },
  {
-  "id": "1138545812119599",
-  "raw_page_name": "SENNOK.japan ",
-  "snap_page_name": "コスメ、メイク",
+  "id": "1179349387948256",
+  "raw_page_name": "Anua Japan",
+  "snap_page_name": "tim.y823",
   "snap_current_page_name": null,
   "byline": null,
   "branded_content": {
-   "page_id": "800123153191464",
+   "page_id": "100213732027223",
    "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/61583471482957/",
-   "page_name": "SENNOK.japan "
+   "page_profile_uri": "https://www.facebook.com/100070984683903/",
+   "page_name": "Anua Japan"
   },
   "accounts": [
-   "SENNOK.japan",
-   "コスメ、メイク"
+   "Anua Japan",
+   "tim.y823"
   ],
-  "partner": "コスメ、メイク"
+  "partner": "tim.y823"
  },
  {
-  "id": "2226399504580354",
-  "raw_page_name": "レノア / Lenor",
-  "snap_page_name": "kaho.skincare",
+  "id": "1426905042947260",
+  "raw_page_name": "SKIN1004 Japan",
+  "snap_page_name": "Kasetsu_",
   "snap_current_page_name": null,
   "byline": null,
   "branded_content": {
-   "page_id": "1502717556652727",
+   "page_id": "105870264601185",
    "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/Lenor.Japan/",
-   "page_name": "レノア / Lenor"
+   "page_profile_uri": "https://www.facebook.com/100063063110517/",
+   "page_name": "SKIN1004 Japan"
   },
   "accounts": [
-   "レノア / Lenor",
-   "kaho.skincare"
+   "SKIN1004 Japan",
+   "Kasetsu_"
   ],
-  "partner": "kaho.skincare"
+  "partner": "Kasetsu_"
  },
  {
-  "id": "1501545655370661",
-  "raw_page_name": "SHISEIDO GLOBAL FLAGSHIP STORE",
-  "snap_page_name": "yuumi",
+  "id": "1772007937634004",
+  "raw_page_name": "SKIN1004 Japan",
+  "snap_page_name": "_koba_poco_",
   "snap_current_page_name": null,
   "byline": null,
   "branded_content": {
-   "page_id": "102845231687556",
+   "page_id": "105870264601185",
    "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/100065432742090/",
-   "page_name": "SHISEIDO GLOBAL FLAGSHIP STORE"
+   "page_profile_uri": "https://www.facebook.com/100063063110517/",
+   "page_name": "SKIN1004 Japan"
   },
   "accounts": [
-   "SHISEIDO GLOBAL FLAGSHIP STORE",
-   "yuumi"
+   "SKIN1004 Japan",
+   "_koba_poco_"
   ],
-  "partner": "yuumi"
+  "partner": "_koba_poco_"
  },
  {
-  "id": "1516101540429880",
-  "raw_page_name": "レノア / Lenor",
-  "snap_page_name": "msyui313",
+  "id": "1899102664405255",
+  "raw_page_name": "SKIN1004 Japan",
+  "snap_page_name": "_peach_momoch_",
   "snap_current_page_name": null,
   "byline": null,
   "branded_content": {
-   "page_id": "1502717556652727",
+   "page_id": "105870264601185",
    "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/Lenor.Japan/",
-   "page_name": "レノア / Lenor"
+   "page_profile_uri": "https://www.facebook.com/100063063110517/",
+   "page_name": "SKIN1004 Japan"
   },
   "accounts": [
-   "レノア / Lenor",
-   "msyui313"
+   "SKIN1004 Japan",
+   "_peach_momoch_"
   ],
-  "partner": "msyui313"
+  "partner": "_peach_momoch_"
  }
 ]

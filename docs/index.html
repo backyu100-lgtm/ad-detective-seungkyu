@@ -84,6 +84,12 @@ a.tcard:hover{border-color:var(--acc);background:var(--acc2)}
 .selbar button{border:0;border-radius:8px;padding:6px 12px;cursor:pointer}
 .qst{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
 .qst button{border:0;background:none;padding:6px 12px;font-size:13px;cursor:pointer}.qst button.on{background:var(--ink);color:#fff}
+.tl45{overflow-x:auto;margin:6px 0 10px}.tlrow{display:flex;align-items:flex-end;gap:2px;margin:2px 0}
+.tlrow i{display:block;width:14px;height:12px;border-radius:2px;flex:0 0 14px}.tll{flex:0 0 70px;font-size:11px;color:var(--sub)}
+.tlrow i.bar{height:28px;background:#f1ede5;position:relative}.tlrow i.bar b{position:absolute;bottom:0;left:0;right:0;background:var(--acc);border-radius:2px}
+.tlrow i.lbl{height:auto;font-size:9px;color:var(--sub);font-style:normal;overflow:visible;white-space:nowrap}
+.prm{display:grid;grid-template-columns:90px 1fr;gap:12px;border-top:1px solid var(--line);padding:10px 0}
+.pth{display:block;aspect-ratio:3/5;border-radius:8px;background:#ddd top center/cover no-repeat;border:1px solid var(--line)}
 .search{display:flex;gap:8px;padding:4px 24px 6px}
 .search input{flex:1;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;background:var(--card)}
 .search button{border:0;border-radius:10px;padding:0 16px;background:var(--acc);color:#fff;font-size:13px;cursor:pointer}
@@ -166,7 +172,7 @@ header,.report,.tabs,.filters,.search,.bp,.set,.qchips{padding-left:12px;padding
 <script>
 let D = null, VIEW = "ads", LIMIT = 120, TODAY = "", SHA = null, BRAND = null, AIQ = null, TREND = { unit: "week", off: 0 };
 let SET = { watch: [], brands: [], keywords: [], blocked_pages: [], hidden: [], trend_hidden: [], aliases: {}, synonyms: {}, channels: {}, ad_brands: {} };
-let PMODE = "brand", POPEN = null, SELB = new Set(), SEED = 0;
+let PMODE = "brand", POPEN = null, SELB = new Set(), SEED = 0, PW = "", PERIOD = null;
 const TREND_SUGGEST = ["QOO10", "PR", "メガ割", "OFF", "GET", "AMAZON", "JAPAN", "チェック", "最大", "購入", "公式", "限定", "今だけ", "セール", "クーポン"];
 let SHOWHIDDEN = false;
 const $ = s => document.querySelector(s);
@@ -195,6 +201,7 @@ async function unlock(pw, remember) {
   } else {
     D = await decrypt(await r.json(), pw);
   }
+  PW = pw;
   if (remember) store.set("adpw", pw); else store.del("adpw");
   $("#lock").remove(); init();
 }
@@ -284,6 +291,7 @@ async function init() {
   TODAY = D.today || D.updated;
   $("#upd").textContent = "마지막 수사: " + D.updated;
   await loadSettings();
+  await loadPromo();
   const s = D.summary;
   $("#report").innerHTML = `
     <div class="stat" data-q="new"><b>${s.new_today}</b><span>🆕 오늘 새로 뜬 소재</span></div>
@@ -304,6 +312,8 @@ async function init() {
   document.onkeydown = e => { if (e.key === "Escape") closeModal(); };
   $("#searchForm").onsubmit = e => { e.preventDefault(); aiSearch($("#q").value); };
   document.querySelectorAll("#qst button").forEach(bt => bt.onclick = () => { $("#fStatus").value = bt.dataset.s; LIMIT = 120; render(); });
+  applyHash();
+  window.addEventListener("hashchange", () => { applyHash(); render(); });
   render();
 }
 function refreshBrandList() {
@@ -313,6 +323,7 @@ function refreshBrandList() {
   $("#brandList").innerHTML = list.map(([b, n]) => `<option value="${esc(b)}" label="${n}개">`).join("");
 }
 function resetFilters() {
+  PERIOD = null;
   ["#fBrand", "#fText"].forEach(k => $(k).value = "");
   ["#fSource", "#fStatus", "#fGrade", "#fType", "#fCat", "#fCh"].forEach(k => $(k).value = "");
   $("#fDays").value = 0; $("#fPartner").checked = false; $("#fRisk").checked = false; $("#fChannel").checked = false;
@@ -340,6 +351,7 @@ function filtered() {
     (!st || (st === "on" && a.is_active) || (st === "off" && !a.is_active) || (st === "new" && a.first_seen === TODAY)
          || (st === "winend" && !a.is_active && isWin(a)) || (st === "resumed" && resumed(a))) &&
     (!$("#fChannel").checked || channelOf(a)) &&
+    (!PERIOD || (startOf(a) <= PERIOD.to && (a.is_active || (a.end_date || a.last_seen || "") >= PERIOD.from))) &&
     a.run_days >= days &&
     (!g || (g === "none" ? !a.analysis : a.analysis?.grade === g)) &&
     (!p || a.partner) &&
@@ -352,7 +364,7 @@ function filtered() {
   const key = $("#fSort").value;
   if (key === "random") {
     // 맨날 보던 장수 소재만 위에 오지 않게: 14일 이상 소재를 섞되, 하루 동안은 같은 순서 유지 (🔀로 다시 섞기)
-    if (!(+$("#fDays").value) && st !== "new") r = r.filter(a => a.run_days >= 14);
+    if (!(+$("#fDays").value) && st !== "new" && !PERIOD) r = r.filter(a => a.run_days >= 14);
     const seed = TODAY + "|" + SEED;
     const h = x => { let v = 2166136261; for (const ch of seed + x) v = Math.imul(v ^ ch.charCodeAt(0), 16777619); return v >>> 0; };
     r = r.map(a => [h(a.id), a]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
@@ -371,7 +383,7 @@ function render() {
   const list = filtered();
   document.querySelectorAll("#qst button").forEach(bt => bt.classList.toggle("on", bt.dataset.s === $("#fStatus").value));
   $("#reshuffle").style.display = $("#fSort").value === "random" ? "" : "none";
-  $("#count").textContent = list.length + "개" + ($("#fSort").value === "random" && !(+$("#fDays").value) && $("#fStatus").value !== "new" && !AIQ ? " (14일 이상 랜덤)" : "");
+  $("#count").textContent = list.length + "개" + ($("#fSort").value === "random" && !(+$("#fDays").value) && $("#fStatus").value !== "new" && !AIQ && !PERIOD ? " (14일 이상 랜덤)" : "");
   if (!list.length) return $("#view").innerHTML = '<p class="empty">조건에 맞는 소재가 없어요.</p>';
   const shown = list.slice(0, LIMIT);
   $("#view").innerHTML = '<div class="grid">' + shown.map(card).join("") + "</div>" +
@@ -398,6 +410,103 @@ function card(a) {
       <div class="dt">${esc(startOf(a))} ~ ${a.is_active ? "게재 중" : esc(a.end_date || "")}${a.collation_count > 1 ? ` · 복제 ${a.collation_count}` : ""}</div>
       <div class="tags">${tags}</div></div></div>`;
 }
+
+// ---------- 📸 프로모션 수집기 연동 ----------
+const PROMO_BASE = "/promo-collector/";
+let PROMO = null;
+async function loadPromo() {
+  if (PROMO) return PROMO;
+  PROMO = { caps: [], brands: [] };
+  try {
+    const b = await (await fetch(PROMO_BASE + "brands.json", { cache: "no-store" })).json();
+    for (const [plat, v] of Object.entries(b.platforms || {})) (v.brands || []).forEach(x => PROMO.brands.push({ plat, ...x }));
+    let meta = {}; try { meta = await (await fetch(PROMO_BASE + "data/meta.json", { cache: "no-store" })).json(); } catch {}
+    const d = meta.encrypted ? await decrypt(await (await fetch(PROMO_BASE + "data/captures.enc.json", { cache: "no-store" })).json(), PW)
+                             : await (await fetch(PROMO_BASE + "data/captures.json", { cache: "no-store" })).json();
+    PROMO.caps = d.captures || [];
+  } catch (e) { console.warn("프로모션 수집기 데이터를 못 불러왔어요", e); }
+  return PROMO;
+}
+const shopOf = u => { const m = String(u || "").match(/qoo10\.jp\/shop\/([^/?#]+)/i) || String(u || "").match(/rakuten\.co\.jp\/([^/?#]+)/i); return m ? m[1].toLowerCase() : null; };
+const PLATL = { qoo10: "큐텐", rakuten: "라쿠텐" };
+function adBrandOfPromo(pb) {                                  // 프로모션 수집기 브랜드 → 광고 탐정 브랜드
+  const man = SET.promo_map?.[pb.plat + "/" + pb.id]; if (man) return canonName(man);
+  const strip = pb.id.replace(/([-_]?(official|japan|jp))+$/i, "").replace(/_+/g, " ");
+  for (const c of [pb.name, pb.id, strip]) { const x = canonName(c); if (norm(x) !== norm(c) || brandGroups(true)[x]) return x; }
+  for (const c of [pb.name, strip]) { const x = accountBrand(c); if (x) return x; }
+  const sh = shopOf(pb.url); if (!sh) return null;              // 광고 랜딩 주소의 숍 ID로 찾기
+  const cnt = {}; D.ads.forEach(a => { if (shopOf(a.link_url) === sh && isKnown(a)) cnt[brandOf(a)] = (cnt[brandOf(a)] || 0) + 1; });
+  return Object.entries(cnt).sort((x, y) => y[1] - x[1])[0]?.[0] || null;
+}
+const promoFor = brand => (PROMO?.brands || []).filter(pb => norm(adBrandOfPromo(pb) || "") === norm(brand));
+const addDay = (d, n) => { const x = new Date(d + "T00:00:00Z"); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+const dayBefore = d => addDay(d, -1);
+function promoPeriods(pb) {
+  const caps = PROMO.caps.filter(c => c.platform === pb.plat && c.brand === pb.id).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+  const per = [];
+  for (const c of caps) {
+    const label = c.promo || "상시", last = per[per.length - 1];
+    if (last && last.label === label) { last.to = c.date; last.caps.push(c); } else per.push({ pb, label, from: c.date, to: c.date, caps: [c] });
+  }
+  per.forEach((p, i) => p.until = per[i + 1] ? dayBefore(per[i + 1].from) : TODAY);
+  return per;
+}
+const inPeriod = (a, from, to) => startOf(a) <= to && (a.is_active || (a.end_date || a.last_seen || "") >= from);
+const promoView = c => PROMO_BASE + "#/" + [c.platform, "brand", c.brand, c.id].map(encodeURIComponent).join("/");
+function promoSection(brand, ads) {
+  if (!PROMO?.caps.length) return "";
+  const pbs = promoFor(brand);
+  if (!pbs.length) return `<div class="panel"><h3>📸 큐텐·라쿠텐 프로모션</h3><p class="small">프로모션 수집기에서 이 브랜드를 못 찾았어요.
+    ${(PROMO.brands || []).length ? `연결: <select onchange="linkPromo(this.value,${qa(brand)})"><option value="">프로모션 수집기 브랜드 고르기…</option>${PROMO.brands.map(pb => `<option value="${esc(pb.plat + "/" + pb.id)}">${esc(PLATL[pb.plat] || pb.plat)} · ${esc(pb.name)}</option>`).join("")}</select>` : ""}</p></div>`;
+  // 최근 45일 타임라인
+  const days = []; for (let i = 44; i >= 0; i--) days.push(addDay(TODAY, -i));
+  const COL = { "メガ割": "#d63384", "楽天スーパーSALE": "#bf0000", "福袋・新春": "#b7791f", "クリスマス": "#1f8a4c", "ブランド自体イベント": "#6b46c1" };
+  const newBy = {}; ads.forEach(a => { const d = startOf(a); newBy[d] = (newBy[d] || 0) + 1; });
+  const mx = Math.max(1, ...days.map(d => newBy[d] || 0));
+  const lanes = pbs.map(pb => { const per = promoPeriods(pb);
+    const lab = d => per.find(p => d >= p.from && d <= p.until)?.label;
+    return `<div class="tlrow"><span class="tll">${esc(PLATL[pb.plat] || pb.plat)}</span>${days.map(d => { const l = lab(d);
+      return `<i title="${d} ${esc(l || "수집 없음")}" style="background:${!l ? "#eee" : l === "상시" ? "#d8d2c6" : (COL[l] || "#2b6cb0")}"></i>`; }).join("")}</div>`; }).join("");
+  const bars = `<div class="tlrow"><span class="tll">📣 새 광고</span>${days.map(d => `<i title="${d} 새 광고 ${newBy[d] || 0}개" class="bar"><b style="height:${Math.round(100 * (newBy[d] || 0) / mx)}%"></b></i>`).join("")}</div>`;
+  const legend = [...new Set(pbs.flatMap(pb => promoPeriods(pb).map(p => p.label)))].map(l => `<span class="tag" style="background:${l === "상시" ? "#d8d2c6" : (COL[l] || "#2b6cb0")};color:${l === "상시" ? "#333" : "#fff"}">${esc(l)}</span>`).join(" ");
+  // 기간별 카드
+  const per = pbs.flatMap(pb => promoPeriods(pb)).filter(p => p.label !== "상시" || p.caps.length > 1).sort((a, b) => b.from.localeCompare(a.from)).slice(0, 8);
+  const rows = per.map(p => { const c = p.caps[p.caps.length - 1];
+    const st = ads.filter(a => startOf(a) >= p.from && startOf(a) <= p.until), on = ads.filter(a => inPeriod(a, p.from, p.until));
+    return `<div class="prm"><a href="${esc(promoView(c))}" target="_blank" rel="noopener" class="pth" style="background-image:url('${esc(PROMO_BASE + (c.thumb || ""))}')"></a>
+      <div><div><span class="tag" style="background:${p.label === "상시" ? "#d8d2c6" : (COL[p.label] || "#2b6cb0")};color:${p.label === "상시" ? "#333" : "#fff"}">${esc(p.label)}</span>
+        <b>${esc(PLATL[p.pb.plat] || p.pb.plat)}</b> <span class="small">${p.from.slice(5)} ~ ${p.until === TODAY ? "진행 중" : p.until.slice(5)}</span></div>
+        <div class="small" style="margin:4px 0">🆕 이 기간 새 광고 <b>${st.length}</b>개 · 게재 중이던 광고 <b>${on.length}</b>개
+          · <a href="#" onclick="openPeriod(${qa(brand)},'${p.from}','${p.until}',${qa(p.label)});return false">📣 이 기간 광고 보기</a>
+          · <a href="${esc(promoView(c))}" target="_blank" rel="noopener">📸 프로모션 페이지 보기 ↗</a></div>
+        <div class="mini">${st.sort((x, y) => y.run_days - x.run_days).slice(0, 8).map(o => mini(o, "NEW")).join("") || '<span class="small">이 기간에 새로 켠 광고 없음</span>'}</div></div></div>`; }).join("");
+  return `<div class="panel"><h3>📸 큐텐·라쿠텐 프로모션 × 📣 메타 광고</h3>
+    <p class="small">프로모션 수집기 캡처 기준 · 위: 행사 기간 / 아래: 그날 새로 켠 광고 수 (최근 45일) ${legend}</p>
+    <div class="tl45">${lanes}${bars}<div class="tlrow"><span class="tll"></span>${days.map((d, i) => `<i class="lbl">${i % 7 === 0 ? d.slice(5) : ""}</i>`).join("")}</div></div>
+    ${rows}</div>`;
+}
+async function linkPromo(key, brand) {
+  if (!key) return;
+  SET.promo_map[key] = brand;
+  if (await saveSettings(`프로모션 연결: ${key} → ${brand}`)) render(); else delete SET.promo_map[key];
+}
+function openPeriod(brand, from, to, label) {
+  location.hash = "brand=" + encodeURIComponent(brand) + "&from=" + from + "&to=" + to + (label ? "&promo=" + encodeURIComponent(label) : "");
+}
+function applyHash() {                                          // 프로모션 수집기에서 넘어온 링크: #brand=..&from=..&to=..
+  const q = new URLSearchParams(location.hash.replace(/^#/, ""));
+  if (!q.get("from") && !q.get("brand")) return;
+  let brand = q.get("brand") || "";
+  const pb = (PROMO?.brands || []).find(x => x.plat === q.get("plat") && x.id === q.get("pid"));
+  if (pb) brand = adBrandOfPromo(pb) || brand; else brand = canonName(brand);
+  resetFilters(); AIQ = null;
+  $("#fBrand").value = brand;
+  PERIOD = q.get("from") ? { from: q.get("from"), to: q.get("to") || TODAY, label: q.get("promo") || "" } : null;
+  $("#qinfo").innerHTML = `📅 <b>${esc(brand)}</b> · ${PERIOD ? `${PERIOD.from} ~ ${PERIOD.to}${PERIOD.label ? " (" + esc(PERIOD.label) + ")" : ""} 동안 게재된 광고` : ""}
+    · <a href="#" onclick="clearPeriod();return false">✕ 기간 해제</a>`;
+  VIEW = "ads"; document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.dataset.v === "ads"));
+}
+function clearPeriod() { PERIOD = null; $("#qinfo").innerHTML = ""; history.replaceState(null, "", location.pathname); resetFilters(); render(); }
 
 // ---------- 🧰 도구함 ----------
 async function openTools() {
@@ -752,6 +861,7 @@ function renderBrandPage() {
     <div class="kpis"><div><b>${on.length}</b>게재 중</div><div><b>${on.filter(isWin).length}</b>🏆 위닝</div><div><b>${ads.length}</b>누적</div>
       <div><b>${ads.filter(a => mtype(a) === "video").length}</b>영상</div><div><b>${ads.filter(a => mtype(a) === "carousel").length}</b>카드뉴스</div>
       <div><b>${Object.keys(partners).length}</b>협력 계정</div>${Object.entries(chs).map(([c, n]) => `<div><b>${n}</b>${esc(c)}</div>`).join("")}</div>
+    ${promoSection(BRAND, ads)}
     <div class="panel"><h3>💬 자주 쓰는 카피 키워드</h3><div class="kwc">${kw.map(([w, n]) => `<span onclick="resetFilters();$('#fBrand').value=${qa(BRAND)};$('#fText').value=${qa(w)};setView('ads')">${esc(w)}<i>${n}</i></span>`).join("") || '<span class="small">-</span>'}</div>
       ${Object.keys(appeal).length ? `<h3 style="margin-top:12px">🎯 주력 소구점 (AI)</h3><div class="kwc">${Object.entries(appeal).sort((x, y) => y[1] - x[1]).slice(0, 12).map(([w, n]) => `<span>${esc(w)}<i>${n}</i></span>`).join("")}</div>` : ""}
       ${Object.keys(via).length > 1 ? `<h3 style="margin-top:12px">📣 광고를 돌린 계정</h3><div class="kwc">${Object.entries(via).sort((x, y) => y[1] - x[1]).map(([w, n]) => `<span>${esc(w)}<i>${n}</i></span>`).join("")}</div>` : ""}
@@ -782,7 +892,7 @@ async function gh(path, opts = {}) {
 }
 function fillSet() {
   for (const k of ["watch", "brands", "keywords", "blocked_pages", "hidden", "trend_hidden"]) SET[k] ??= [];
-  for (const k of ["aliases", "synonyms", "channels", "ad_brands"]) SET[k] ??= {};
+  for (const k of ["aliases", "synonyms", "channels", "ad_brands", "promo_map"]) SET[k] ??= {};
   resetBrand();
 }
 async function loadSettings() {
@@ -807,7 +917,7 @@ async function saveSettings(msg) {
     } catch (e) {
       if (i === 0 && /409|422/.test(e.message)) { const cur = SET; await loadSettings();
         for (const k of ["watch", "brands", "keywords", "blocked_pages", "hidden", "trend_hidden"]) SET[k] = mergeList(SET[k] || [], cur[k] || []);
-        for (const k of ["aliases", "synonyms", "channels", "ad_brands"]) SET[k] = { ...(SET[k] || {}), ...(cur[k] || {}) };
+        for (const k of ["aliases", "synonyms", "channels", "ad_brands", "promo_map"]) SET[k] = { ...(SET[k] || {}), ...(cur[k] || {}) };
         fillSet(); continue; }
       alert("저장 실패: " + e.message); return false;
     }

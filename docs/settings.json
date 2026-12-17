@@ -526,11 +526,116 @@
    "アヌア",
    "아누아",
    "Anua Japan"
+  ],
+  "Celimax.japan": [
+   "셀리맥스",
+   "celimax",
+   "セリマックス"
+  ],
+  "VT": [
+   "브이티",
+   "VTコスメティックス",
+   "VT cosmetics",
+   "vtcosmetics"
+  ],
+  "MEDIHEAL": [
+   "메디힐",
+   "メディヒール"
+  ],
+  "medicube": [
+   "메디큐브",
+   "メディキューブ"
+  ],
+  "numbuzin": [
+   "넘버즈인",
+   "ナンバーズイン"
+  ],
+  "dalba_japan": [
+   "달바",
+   "d'Alba",
+   "ダルバ",
+   "dalba"
+  ],
+  "COSRX Japan": [
+   "코스알엑스",
+   "COSRX"
+  ],
+  "SKIN1004 Japan": [
+   "스킨1004",
+   "SKIN1004"
+  ],
+  "Celladix Japan": [
+   "셀라딕스",
+   "セラディックス",
+   "Celladix"
+  ],
+  "Dr.Reju-All": [
+   "닥터리쥬올",
+   "リジュオール"
+  ],
+  "AESTURA": [
+   "에스트라",
+   "エストラ"
+  ],
+  "skinnlab": [
+   "스킨앤랩",
+   "SKIN&LAB",
+   "スキンアンドラブ"
+  ],
+  "Cen24": [
+   "cen24",
+   "センテリアン24",
+   "Centellian24"
+  ],
+  "23YEARS OLD": [
+   "23살",
+   "23yearsold",
+   "23イヤーズオールド"
+  ],
+  "셀로라바이": [
+   "셀로라바이(나)",
+   "セロラバイ",
+   "celoraby"
+  ],
+  "롬앤": [
+   "rom&nd",
+   "ロムアンド",
+   "romand"
+  ],
+  "코스노리": [
+   "COSNORI",
+   "コスノリ"
+  ],
+  "어바웃톤": [
+   "ABOUT TONE",
+   "about tone"
+  ],
+  "이즈엔트리": [
+   "Isntree",
+   "イズエンツリー"
+  ],
+  "연작": [
+   "YUNJAC"
+  ],
+  "블랑네이처": [
+   "ブランネイチャー",
+   "blancnature"
+  ],
+  "리쥬란": [
+   "REJURAN",
+   "リジュラン"
+  ],
+  "Bioheal.boh japan": [
+   "바이오힐보",
+   "BIOHEAL BOH",
+   "バイオヒールボ",
+   "biohealboh"
   ]
  },
  "trend_hidden": [
   "PR",
   "OFF"
  ],
- "ad_brands": {}
+ "ad_brands": {},
+ "promo_map": {}
 }

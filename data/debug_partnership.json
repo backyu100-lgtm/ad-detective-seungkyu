@@ -450,6 +450,24 @@
   "partner": "uzami_chan"
  },
  {
+  "id": "1652812909552124",
+  "raw_page_name": "Dr.Reju-All JAPAN",
+  "snap_page_name": "kakoushikakatan",
+  "snap_current_page_name": null,
+  "byline": null,
+  "branded_content": {
+   "page_id": "802962859572184",
+   "page_is_deleted": false,
+   "page_profile_uri": "https://www.facebook.com/61582291898039/",
+   "page_name": "Dr.Reju-All JAPAN"
+  },
+  "accounts": [
+   "Dr.Reju-All JAPAN",
+   "kakoushikakatan"
+  ],
+  "partner": "kakoushikakatan"
+ },
+ {
   "id": "1179349387948256",
   "raw_page_name": "Anua Japan",
   "snap_page_name": "tim.y823",
@@ -520,23 +538,5 @@
    "rorudoll"
   ],
   "partner": "rorudoll"
- },
- {
-  "id": "1436074448430782",
-  "raw_page_name": "ナンバーズイン numbuzin",
-  "snap_page_name": "2__ni_na__7",
-  "snap_current_page_name": null,
-  "byline": null,
-  "branded_content": {
-   "page_id": "104576071511556",
-   "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/numbuzinJP/",
-   "page_name": "ナンバーズイン numbuzin"
-  },
-  "accounts": [
-   "ナンバーズイン numbuzin",
-   "2__ni_na__7"
-  ],
-  "partner": "2__ni_na__7"
  }
 ]

@@ -82,6 +82,8 @@ a.tcard:hover{border-color:var(--acc);background:var(--acc2)}
 .prow td{background:#faf8f4}.prow .pl{margin:6px 0 10px}.prow .pl b{font-size:13px}
 .selbar{position:sticky;bottom:12px;margin:0 24px;background:var(--ink);color:#fff;border-radius:12px;padding:10px 14px;display:flex;gap:10px;align-items:center;font-size:13px}
 .selbar button{border:0;border-radius:8px;padding:6px 12px;cursor:pointer}
+.qst{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.qst button{border:0;background:none;padding:6px 12px;font-size:13px;cursor:pointer}.qst button.on{background:var(--ink);color:#fff}
 .search{display:flex;gap:8px;padding:4px 24px 6px}
 .search input{flex:1;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;background:var(--card)}
 .search button{border:0;border-radius:10px;padding:0 16px;background:var(--acc);color:#fff;font-size:13px;cursor:pointer}
@@ -138,6 +140,7 @@ header,.report,.tabs,.filters,.search,.bp,.set,.qchips{padding-left:12px;padding
 </nav>
 
 <section class="filters" id="filters">
+  <span class="qst" id="qst"><button data-s="">전체</button><button data-s="on">게재 중</button><button data-s="off">종료</button></span>
   <input id="fBrand" list="brandList" placeholder="브랜드 검색 (전체)" style="width:160px"><datalist id="brandList"></datalist>
   <select id="fSource"><option value="">전체 출처</option><option value="watch">⭐ 집중 감시</option><option value="brand">📋 일반 수집</option><option value="sweep">🔎 키워드 발굴</option></select>
   <select id="fStatus"><option value="">전체 상태</option><option value="on">게재 중</option><option value="off">종료</option><option value="new">오늘 신규</option><option value="winend">🏆 종료된 위닝</option><option value="resumed">🔁 재개된 광고</option></select>
@@ -151,7 +154,8 @@ header,.report,.tabs,.filters,.search,.bp,.set,.qchips{padding-left:12px;padding
   <label title="싱글원처럼 플랫폼 이름으로 돌리는 광고"><input id="fChannel" type="checkbox"> 🛒 싱글원 광고만</label>
   <label><input id="fRisk" type="checkbox"> 약기법 주의 숨기기</label>
   <label title="숨김 처리한 브랜드도 함께 보기"><input id="fShowHidden" type="checkbox" onchange="SHOWHIDDEN=this.checked;refreshBrandList();render()"> 🙈 숨긴 브랜드 보기</label>
-  <select id="fSort"><option value="days">게재일수순</option><option value="new">최신 발견순</option></select>
+  <select id="fSort"><option value="random">🔀 랜덤 (14일 이상)</option><option value="days">게재일수 긴 순</option><option value="short">게재일수 짧은 순</option><option value="new">최신 발견순</option></select>
+  <button class="btn sub" id="reshuffle" style="padding:5px 10px" title="다시 섞기" onclick="SEED++;LIMIT=120;render()">🔀</button>
   <span class="count" id="count"></span>
 </section>
 
@@ -162,7 +166,7 @@ header,.report,.tabs,.filters,.search,.bp,.set,.qchips{padding-left:12px;padding
 <script>
 let D = null, VIEW = "ads", LIMIT = 120, TODAY = "", SHA = null, BRAND = null, AIQ = null, TREND = { unit: "week", off: 0 };
 let SET = { watch: [], brands: [], keywords: [], blocked_pages: [], hidden: [], trend_hidden: [], aliases: {}, synonyms: {}, channels: {}, ad_brands: {} };
-let PMODE = "brand", POPEN = null, SELB = new Set();
+let PMODE = "brand", POPEN = null, SELB = new Set(), SEED = 0;
 const TREND_SUGGEST = ["QOO10", "PR", "メガ割", "OFF", "GET", "AMAZON", "JAPAN", "チェック", "最大", "購入", "公式", "限定", "今だけ", "セール", "クーポン"];
 let SHOWHIDDEN = false;
 const $ = s => document.querySelector(s);
@@ -248,6 +252,9 @@ function resolve(a) {
   BCACHE.set(a.id, r); return r;
 }
 const brandOf = a => resolve(a).b;
+const UNK = "❓ 브랜드 미확인";
+const isKnown = a => { const r = resolve(a); return !r.unknown && r.how !== "page"; };
+const groupOf = a => isKnown(a) ? brandOf(a) : UNK;      // 브랜드 목록·브랜드 탭용 묶음
 function guessOf(page) { return SET.aliases[page] ? null : (D.brand_guess || {})[page] || null; }
 function brandLabel(a) {
   const r = resolve(a), page = a.page_name || "";
@@ -296,10 +303,14 @@ async function init() {
   $("#modal").onclick = e => { if (e.target.id === "modal") closeModal(); };
   document.onkeydown = e => { if (e.key === "Escape") closeModal(); };
   $("#searchForm").onsubmit = e => { e.preventDefault(); aiSearch($("#q").value); };
+  document.querySelectorAll("#qst button").forEach(bt => bt.onclick = () => { $("#fStatus").value = bt.dataset.s; LIMIT = 120; render(); });
   render();
 }
 function refreshBrandList() {
-  $("#brandList").innerHTML = [...new Set(visibleAds().map(brandOf))].sort().map(b => `<option value="${esc(b)}">`).join("");
+  const c = {}; visibleAds().forEach(a => { const g = groupOf(a); c[g] = (c[g] || 0) + 1; });
+  const list = Object.entries(c).filter(([b]) => b !== UNK).sort((x, y) => y[1] - x[1]);
+  if (c[UNK]) list.push([UNK, c[UNK]]);
+  $("#brandList").innerHTML = list.map(([b, n]) => `<option value="${esc(b)}" label="${n}개">`).join("");
 }
 function resetFilters() {
   ["#fBrand", "#fText"].forEach(k => $(k).value = "");
@@ -308,7 +319,7 @@ function resetFilters() {
 }
 function setView(v) {
   VIEW = v;
-  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.dataset.v === v || (v === "brandpage" && t.dataset.v === "brand")));
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.dataset.v === v || ((v === "brandpage" || v === "unknown") && t.dataset.v === "brand")));
   render(); window.scrollTo(0, 0);
 }
 
@@ -324,7 +335,7 @@ function filtered() {
         ty = $("#fType").value, cat = $("#fCat").value, ch = $("#fCh").value;
   let r = visibleAds().filter(a =>
     (!ty || mtype(a) === ty) && (!cat || (a.cats || []).includes(cat)) && (!ch || a.channel === ch) &&
-    (!b || brandOf(a).toLowerCase() === b || brandOf(a).toLowerCase().includes(b) || (a.page_name || "").toLowerCase().includes(b)) &&
+    (!b || (b === UNK.toLowerCase() ? !isKnown(a) : (brandOf(a).toLowerCase() === b || brandOf(a).toLowerCase().includes(b) || (a.page_name || "").toLowerCase().includes(b)))) &&
     (!src || a.source === src) &&
     (!st || (st === "on" && a.is_active) || (st === "off" && !a.is_active) || (st === "new" && a.first_seen === TODAY)
          || (st === "winend" && !a.is_active && isWin(a)) || (st === "resumed" && resumed(a))) &&
@@ -339,7 +350,14 @@ function filtered() {
     return r;
   }
   const key = $("#fSort").value;
-  r.sort((x, y) => key === "new" ? (y.first_seen || "").localeCompare(x.first_seen || "") : y.run_days - x.run_days);
+  if (key === "random") {
+    // 맨날 보던 장수 소재만 위에 오지 않게: 14일 이상 소재를 섞되, 하루 동안은 같은 순서 유지 (🔀로 다시 섞기)
+    if (!(+$("#fDays").value) && st !== "new") r = r.filter(a => a.run_days >= 14);
+    const seed = TODAY + "|" + SEED;
+    const h = x => { let v = 2166136261; for (const ch of seed + x) v = Math.imul(v ^ ch.charCodeAt(0), 16777619); return v >>> 0; };
+    r = r.map(a => [h(a.id), a]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+  } else r.sort((x, y) => key === "new" ? (y.first_seen || "").localeCompare(x.first_seen || "")
+                       : key === "short" ? x.run_days - y.run_days : y.run_days - x.run_days);
   return r;
 }
 function render() {
@@ -347,10 +365,13 @@ function render() {
   if (VIEW === "partner") return renderPartner();
   if (VIEW === "brand") return renderBrand();
   if (VIEW === "brandpage") return renderBrandPage();
+  if (VIEW === "unknown") return renderUnknown();
   if (VIEW === "trend") return renderTrend();
   if (VIEW === "settings") return renderSettings();
   const list = filtered();
-  $("#count").textContent = list.length + "개";
+  document.querySelectorAll("#qst button").forEach(bt => bt.classList.toggle("on", bt.dataset.s === $("#fStatus").value));
+  $("#reshuffle").style.display = $("#fSort").value === "random" ? "" : "none";
+  $("#count").textContent = list.length + "개" + ($("#fSort").value === "random" && !(+$("#fDays").value) && $("#fStatus").value !== "new" && !AIQ ? " (14일 이상 랜덤)" : "");
   if (!list.length) return $("#view").innerHTML = '<p class="empty">조건에 맞는 소재가 없어요.</p>';
   const shown = list.slice(0, LIMIT);
   $("#view").innerHTML = '<div class="grid">' + shown.map(card).join("") + "</div>" +
@@ -623,7 +644,7 @@ function renderPartner() {
 // ---------- 브랜드 목록 / 브랜드 페이지 ----------
 function brandGroups(includeHidden = SHOWHIDDEN) {
   const m = {};
-  visibleAds(includeHidden).forEach(a => (m[brandOf(a)] ??= []).push(a));
+  visibleAds(includeHidden).forEach(a => (m[groupOf(a)] ??= []).push(a));
   return m;
 }
 function tierOfName(b, ads) {
@@ -633,6 +654,7 @@ function tierOfName(b, ads) {
 }
 function renderBrand() {
   const m = brandGroups();
+  const unk = m[UNK] || []; delete m[UNK];
   const rows = Object.entries(m).map(([b, ads]) => {
     const on = ads.filter(a => a.is_active), grades = { A: 0, B: 0, C: 0 };
     ads.forEach(a => a.analysis?.grade && grades[a.analysis.grade]++);
@@ -653,7 +675,32 @@ function renderBrand() {
         ${r.pages.length === 1 && r.tier === "sweep" ? `<button title="실제 브랜드 지정" onclick="renameAlias(${qa(r.pages[0])})">✏️</button>${r.g ? `<button title="추측 확정" onclick="confirmGuess(${qa(r.pages[0])})">✔</button>` : ""}` : ""}</td></tr>`).join("")}</table>`;
   $("#view").insertAdjacentHTML("beforeend", `<div class="selbar" id="selbar" style="display:${SELB.size ? "flex" : "none"}"></div>`);
   drawSelbar();
-  document.querySelectorAll("tr.click").forEach(tr => tr.onclick = () => openBrand(tr.dataset.b));
+  if (unk.length) {
+    const accs = new Set(unk.map(a => a.page_name)).size;
+    $("#view").querySelector("table").insertAdjacentHTML("beforeend",
+      `<tr class="click" id="unkrow"><td></td><td colspan="9"><b>${UNK}</b> <span class="small">계정 ${accs}개 · 소재 ${unk.length}개 · 누르면 계정별로 펼쳐서 ✏️ 브랜드를 지정할 수 있어요</span></td></tr>`);
+    $("#unkrow").onclick = () => setView("unknown");
+  }
+  document.querySelectorAll("tr.click[data-b]").forEach(tr => tr.onclick = () => openBrand(tr.dataset.b));
+}
+function renderUnknown() {
+  const q = ($("#unq")?.value || "").toLowerCase();
+  const m = {};
+  visibleAds().filter(a => !isKnown(a)).forEach(a => (m[a.page_name || "(이름없음)"] ??= []).push(a));
+  const rows = Object.entries(m).filter(([p]) => !q || p.toLowerCase().includes(q) || (guessOf(p) || "").toLowerCase().includes(q))
+    .sort((x, y) => y[1].length - x[1].length).slice(0, 200);
+  const keep = $("#unq")?.value || "";
+  $("#view").innerHTML = `<div class="bp"><div class="top"><button class="tab" onclick="setView('brand')">← 브랜드 목록</button><h2>${UNK}</h2>
+      <span class="small">광고 계정 이름만 있고 실제 브랜드를 모르는 소재예요. ✏️로 지정하면 그 브랜드로 옮겨가요.</span></div>
+    <input id="unq" placeholder="계정 검색" value="${esc(keep)}" style="width:240px;border:1px solid var(--line);border-radius:8px;padding:7px 9px">
+    <table class="tbl-sm" style="width:100%;margin:0"><tr><th>광고 계정</th><th>추측</th><th>소재</th><th>게재 중</th><th>미리보기</th><th></th></tr>
+    ${rows.map(([p, ads]) => { const g = guessOf(p); return `<tr><td><b>${esc(p)}</b></td><td>${g ? `<span class="guess q">${esc(g)}?</span>` : '<span class="small">-</span>'}</td>
+      <td>${ads.length}</td><td>${ads.filter(a => a.is_active).length}</td>
+      <td><div class="mini" style="grid-template-columns:repeat(4,56px);gap:4px">${ads.slice(0, 4).map(o => `<div data-id="${o.id}"><div class="t" style="background-image:url('${o.thumb ? "thumbs/" + o.thumb : ""}')"></div></div>`).join("")}</div></td>
+      <td class="act">${SET.channels?.[p] ? `<span class="small">${esc(SET.channels[p])} 계정 — 소재를 눌러 "이 광고만 브랜드 지정"</span>` : `<button title="실제 브랜드 지정" onclick="renameAlias(${qa(p)})">✏️</button>${g ? `<button title="추측 확정" onclick="confirmGuess(${qa(p)})">✔</button>` : ""}
+        <button title="숨기기" onclick="toggleHide(${qa(p)})">🙈</button><button title="차단" onclick="blockPage(${qa(p)})">🚫</button>`}</td></tr>`; }).join("")}</table></div>`;
+  $("#unq").oninput = () => { const pos = $("#unq").selectionStart; renderUnknown(); $("#unq").focus(); $("#unq").setSelectionRange(pos, pos); };
+  bindCards();
 }
 function selBrand(b, on) { on ? SELB.add(b) : SELB.delete(b); drawSelbar(); }
 function drawSelbar() {

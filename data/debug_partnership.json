@@ -504,39 +504,39 @@
   "partner": "2_5_2555"
  },
  {
-  "id": "1868701574251624",
-  "raw_page_name": "Celimax.japan",
-  "snap_page_name": "km.room",
+  "id": "1624088652830569",
+  "raw_page_name": "ナンバーズイン numbuzin",
+  "snap_page_name": "rorudoll",
   "snap_current_page_name": null,
   "byline": null,
   "branded_content": {
-   "page_id": "103979651513931",
+   "page_id": "104576071511556",
    "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/100063920178744/",
-   "page_name": "Celimax.japan"
+   "page_profile_uri": "https://www.facebook.com/numbuzinJP/",
+   "page_name": "ナンバーズイン numbuzin"
   },
   "accounts": [
-   "Celimax.japan",
-   "km.room"
+   "ナンバーズイン numbuzin",
+   "rorudoll"
   ],
-  "partner": "km.room"
+  "partner": "rorudoll"
  },
  {
-  "id": "29751238804482343",
-  "raw_page_name": "Kiehl's",
-  "snap_page_name": "missfuuji",
+  "id": "1436074448430782",
+  "raw_page_name": "ナンバーズイン numbuzin",
+  "snap_page_name": "2__ni_na__7",
   "snap_current_page_name": null,
   "byline": null,
   "branded_content": {
-   "page_id": "214969241934862",
+   "page_id": "104576071511556",
    "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/KiehlsJapan/",
-   "page_name": "Kiehl's"
+   "page_profile_uri": "https://www.facebook.com/numbuzinJP/",
+   "page_name": "ナンバーズイン numbuzin"
   },
   "accounts": [
-   "Kiehl's",
-   "missfuuji"
+   "ナンバーズイン numbuzin",
+   "2__ni_na__7"
   ],
-  "partner": "missfuuji"
+  "partner": "2__ni_na__7"
  }
 ]

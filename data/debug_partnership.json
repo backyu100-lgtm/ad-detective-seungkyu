@@ -90,42 +90,6 @@
   "partner": "jiyu_ollife"
  },
  {
-  "id": "1173248522119867",
-  "raw_page_name": "フィー fwee",
-  "snap_page_name": "広島スタログ",
-  "snap_current_page_name": null,
-  "byline": null,
-  "branded_content": {
-   "page_id": "100268698985514",
-   "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/fweeJP/",
-   "page_name": "フィー fwee"
-  },
-  "accounts": [
-   "フィー fwee",
-   "広島スタログ"
-  ],
-  "partner": "広島スタログ"
- },
- {
-  "id": "3159768487700529",
-  "raw_page_name": "フィー fwee",
-  "snap_page_name": "hiroshimajake.jp",
-  "snap_current_page_name": null,
-  "byline": null,
-  "branded_content": {
-   "page_id": "100268698985514",
-   "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/fweeJP/",
-   "page_name": "フィー fwee"
-  },
-  "accounts": [
-   "フィー fwee",
-   "hiroshimajake.jp"
-  ],
-  "partner": "hiroshimajake.jp"
- },
- {
   "id": "1179470871715139",
   "raw_page_name": "ナンバーズイン numbuzin",
   "snap_page_name": "ぼっちの内科医",
@@ -234,309 +198,327 @@
   "partner": "nagare_skin"
  },
  {
-  "id": "1426905042947260",
-  "raw_page_name": "SKIN1004 Japan",
-  "snap_page_name": "Kasetsu_",
+  "id": "1528269526036447",
+  "raw_page_name": "ナンバーズイン numbuzin",
+  "snap_page_name": "cosme.melife",
   "snap_current_page_name": null,
   "byline": null,
   "branded_content": {
-   "page_id": "105870264601185",
+   "page_id": "104576071511556",
    "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/100063063110517/",
-   "page_name": "SKIN1004 Japan"
+   "page_profile_uri": "https://www.facebook.com/numbuzinJP/",
+   "page_name": "ナンバーズイン numbuzin"
   },
   "accounts": [
-   "SKIN1004 Japan",
-   "Kasetsu_"
+   "ナンバーズイン numbuzin",
+   "cosme.melife"
   ],
-  "partner": "Kasetsu_"
+  "partner": "cosme.melife"
  },
  {
-  "id": "1772007937634004",
-  "raw_page_name": "SKIN1004 Japan",
-  "snap_page_name": "_koba_poco_",
+  "id": "1371740491649610",
+  "raw_page_name": "COSRX Japan",
+  "snap_page_name": "sayu.cosme",
   "snap_current_page_name": null,
   "byline": null,
   "branded_content": {
-   "page_id": "105870264601185",
+   "page_id": "103070178568101",
    "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/100063063110517/",
-   "page_name": "SKIN1004 Japan"
+   "page_profile_uri": "https://www.facebook.com/100066500779074/",
+   "page_name": "COSRX Japan"
   },
   "accounts": [
-   "SKIN1004 Japan",
-   "_koba_poco_"
+   "COSRX Japan",
+   "sayu.cosme"
   ],
-  "partner": "_koba_poco_"
+  "partner": "sayu.cosme"
  },
  {
-  "id": "1899102664405255",
-  "raw_page_name": "SKIN1004 Japan",
-  "snap_page_name": "_peach_momoch_",
+  "id": "1174921201797306",
+  "raw_page_name": "COSRX Japan",
+  "snap_page_name": "アラサー美容オタク",
   "snap_current_page_name": null,
   "byline": null,
   "branded_content": {
-   "page_id": "105870264601185",
+   "page_id": "103070178568101",
    "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/100063063110517/",
-   "page_name": "SKIN1004 Japan"
+   "page_profile_uri": "https://www.facebook.com/100066500779074/",
+   "page_name": "COSRX Japan"
   },
   "accounts": [
-   "SKIN1004 Japan",
-   "_peach_momoch_"
+   "COSRX Japan",
+   "アラサー美容オタク"
   ],
-  "partner": "_peach_momoch_"
+  "partner": "アラサー美容オタク"
  },
  {
-  "id": "1632401895038015",
-  "raw_page_name": "SKIN1004 Japan",
-  "snap_page_name": "yayoycos",
+  "id": "1779408646489284",
+  "raw_page_name": "COSRX Japan",
+  "snap_page_name": "Hugoクラブ",
   "snap_current_page_name": null,
   "byline": null,
   "branded_content": {
-   "page_id": "105870264601185",
+   "page_id": "103070178568101",
    "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/100063063110517/",
-   "page_name": "SKIN1004 Japan"
+   "page_profile_uri": "https://www.facebook.com/100066500779074/",
+   "page_name": "COSRX Japan"
   },
   "accounts": [
-   "SKIN1004 Japan",
-   "yayoycos"
+   "COSRX Japan",
+   "Hugoクラブ"
   ],
-  "partner": "yayoycos"
+  "partner": "Hugoクラブ"
  },
  {
-  "id": "1860355468300260",
-  "raw_page_name": "SKIN1004 Japan",
-  "snap_page_name": "岩下 えみ Iwashita Emi",
+  "id": "2468180323712320",
+  "raw_page_name": "COSRX Japan",
+  "snap_page_name": "Hugoクラブ",
   "snap_current_page_name": null,
   "byline": null,
   "branded_content": {
-   "page_id": "105870264601185",
+   "page_id": "103070178568101",
    "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/100063063110517/",
-   "page_name": "SKIN1004 Japan"
+   "page_profile_uri": "https://www.facebook.com/100066500779074/",
+   "page_name": "COSRX Japan"
   },
   "accounts": [
-   "SKIN1004 Japan",
-   "岩下 えみ Iwashita Emi"
+   "COSRX Japan",
+   "Hugoクラブ"
   ],
-  "partner": "岩下 えみ Iwashita Emi"
+  "partner": "Hugoクラブ"
  },
  {
-  "id": "1618098173454420",
-  "raw_page_name": "SKIN1004 Japan",
-  "snap_page_name": "Hash tag ハッシュタグ",
+  "id": "28891334377211189",
+  "raw_page_name": "COSRX Japan",
+  "snap_page_name": "sayu.cosme",
   "snap_current_page_name": null,
   "byline": null,
   "branded_content": {
-   "page_id": "105870264601185",
+   "page_id": "103070178568101",
    "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/100063063110517/",
-   "page_name": "SKIN1004 Japan"
+   "page_profile_uri": "https://www.facebook.com/100066500779074/",
+   "page_name": "COSRX Japan"
   },
   "accounts": [
-   "SKIN1004 Japan",
-   "Hash tag ハッシュタグ"
+   "COSRX Japan",
+   "sayu.cosme"
   ],
-  "partner": "Hash tag ハッシュタグ"
+  "partner": "sayu.cosme"
  },
  {
-  "id": "1821231055782038",
-  "raw_page_name": "SKIN1004 Japan",
-  "snap_page_name": "Sumomo",
+  "id": "1833770667674314",
+  "raw_page_name": "COSRX Japan",
+  "snap_page_name": "アラサー美容オタク",
   "snap_current_page_name": null,
   "byline": null,
   "branded_content": {
-   "page_id": "105870264601185",
+   "page_id": "103070178568101",
    "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/100063063110517/",
-   "page_name": "SKIN1004 Japan"
+   "page_profile_uri": "https://www.facebook.com/100066500779074/",
+   "page_name": "COSRX Japan"
   },
   "accounts": [
-   "SKIN1004 Japan",
-   "Sumomo"
+   "COSRX Japan",
+   "アラサー美容オタク"
   ],
-  "partner": "Sumomo"
+  "partner": "アラサー美容オタク"
  },
  {
-  "id": "1636613271495801",
-  "raw_page_name": "SKIN1004 Japan",
-  "snap_page_name": "ぬこわさら",
+  "id": "1486940103610193",
+  "raw_page_name": "COSRX Japan",
+  "snap_page_name": "kanan_cosme",
   "snap_current_page_name": null,
   "byline": null,
   "branded_content": {
-   "page_id": "105870264601185",
+   "page_id": "103070178568101",
    "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/100063063110517/",
-   "page_name": "SKIN1004 Japan"
+   "page_profile_uri": "https://www.facebook.com/100066500779074/",
+   "page_name": "COSRX Japan"
   },
   "accounts": [
-   "SKIN1004 Japan",
-   "ぬこわさら"
+   "COSRX Japan",
+   "kanan_cosme"
   ],
-  "partner": "ぬこわさら"
+  "partner": "kanan_cosme"
  },
  {
-  "id": "1463854582387213",
-  "raw_page_name": "SKIN1004 Japan",
-  "snap_page_name": "Cocoo",
+  "id": "1168310055573976",
+  "raw_page_name": "dalba_japan",
+  "snap_page_name": "__aiiiia__",
   "snap_current_page_name": null,
   "byline": null,
   "branded_content": {
-   "page_id": "105870264601185",
+   "page_id": "105780571252654",
    "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/100063063110517/",
-   "page_name": "SKIN1004 Japan"
+   "page_profile_uri": "https://www.facebook.com/dalbaJapan/",
+   "page_name": "dalba_japan"
   },
   "accounts": [
-   "SKIN1004 Japan",
-   "Cocoo"
+   "dalba_japan",
+   "__aiiiia__"
   ],
-  "partner": "Cocoo"
+  "partner": "__aiiiia__"
  },
  {
-  "id": "1136627719106530",
-  "raw_page_name": "SKIN1004 Japan",
-  "snap_page_name": "子どもアカウント",
+  "id": "1721534952870352",
+  "raw_page_name": "dalba_japan",
+  "snap_page_name": "わた コスメとメイク",
   "snap_current_page_name": null,
   "byline": null,
   "branded_content": {
-   "page_id": "105870264601185",
+   "page_id": "105780571252654",
    "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/100063063110517/",
-   "page_name": "SKIN1004 Japan"
+   "page_profile_uri": "https://www.facebook.com/dalbaJapan/",
+   "page_name": "dalba_japan"
   },
   "accounts": [
-   "SKIN1004 Japan",
-   "子どもアカウント"
+   "dalba_japan",
+   "わた コスメとメイク"
   ],
-  "partner": "子どもアカウント"
+  "partner": "わた コスメとメイク"
  },
  {
-  "id": "1654585516362404",
-  "raw_page_name": "SKIN1004 Japan",
-  "snap_page_name": "remi_cosme00",
+  "id": "1868999028306261",
+  "raw_page_name": "dalba_japan",
+  "snap_page_name": "わた コスメとメイク",
   "snap_current_page_name": null,
   "byline": null,
   "branded_content": {
-   "page_id": "105870264601185",
+   "page_id": "105780571252654",
    "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/100063063110517/",
-   "page_name": "SKIN1004 Japan"
+   "page_profile_uri": "https://www.facebook.com/dalbaJapan/",
+   "page_name": "dalba_japan"
   },
   "accounts": [
-   "SKIN1004 Japan",
-   "remi_cosme00"
+   "dalba_japan",
+   "わた コスメとメイク"
   ],
-  "partner": "remi_cosme00"
+  "partner": "わた コスメとメイク"
  },
  {
-  "id": "2097003514278791",
-  "raw_page_name": "SKIN1004 Japan",
-  "snap_page_name": "dbdl__oo",
+  "id": "1014784737622337",
+  "raw_page_name": "dalba_japan",
+  "snap_page_name": "cosmedana_chan",
   "snap_current_page_name": null,
   "byline": null,
   "branded_content": {
-   "page_id": "105870264601185",
+   "page_id": "105780571252654",
    "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/100063063110517/",
-   "page_name": "SKIN1004 Japan"
+   "page_profile_uri": "https://www.facebook.com/dalbaJapan/",
+   "page_name": "dalba_japan"
   },
   "accounts": [
-   "SKIN1004 Japan",
-   "dbdl__oo"
+   "dalba_japan",
+   "cosmedana_chan"
   ],
-  "partner": "dbdl__oo"
+  "partner": "cosmedana_chan"
  },
  {
-  "id": "1002871832896032",
-  "raw_page_name": "SKIN1004 Japan",
-  "snap_page_name": "kurumi10momo",
+  "id": "1203924138989679",
+  "raw_page_name": "dalba_japan",
+  "snap_page_name": "𝐌𝐨𝐦𝐨𝐦𝐢/モモミ",
   "snap_current_page_name": null,
   "byline": null,
   "branded_content": {
-   "page_id": "105870264601185",
+   "page_id": "105780571252654",
    "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/100063063110517/",
-   "page_name": "SKIN1004 Japan"
+   "page_profile_uri": "https://www.facebook.com/dalbaJapan/",
+   "page_name": "dalba_japan"
   },
   "accounts": [
-   "SKIN1004 Japan",
-   "kurumi10momo"
+   "dalba_japan",
+   "𝐌𝐨𝐦𝐨𝐦𝐢/モモミ"
   ],
-  "partner": "kurumi10momo"
+  "partner": "𝐌𝐨𝐦𝐨𝐦𝐢/モモミ"
  },
  {
-  "id": "1080155781750469",
-  "raw_page_name": "SKIN1004 Japan",
-  "snap_page_name": "Tty",
+  "id": "2132392640740363",
+  "raw_page_name": "dalba_japan",
+  "snap_page_name": "𝐌𝐨𝐦𝐨𝐦𝐢/モモミ",
   "snap_current_page_name": null,
   "byline": null,
   "branded_content": {
-   "page_id": "105870264601185",
+   "page_id": "105780571252654",
    "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/100063063110517/",
-   "page_name": "SKIN1004 Japan"
+   "page_profile_uri": "https://www.facebook.com/dalbaJapan/",
+   "page_name": "dalba_japan"
   },
   "accounts": [
-   "SKIN1004 Japan",
-   "Tty"
+   "dalba_japan",
+   "𝐌𝐨𝐦𝐨𝐦𝐢/モモミ"
   ],
-  "partner": "Tty"
+  "partner": "𝐌𝐨𝐦𝐨𝐦𝐢/モモミ"
  },
  {
-  "id": "1010419118230636",
-  "raw_page_name": "SKIN1004 Japan",
-  "snap_page_name": "mayuchaninthesky",
+  "id": "1446371287474363",
+  "raw_page_name": "dalba_japan",
+  "snap_page_name": "0.myas_",
   "snap_current_page_name": null,
   "byline": null,
   "branded_content": {
-   "page_id": "105870264601185",
+   "page_id": "105780571252654",
    "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/100063063110517/",
-   "page_name": "SKIN1004 Japan"
+   "page_profile_uri": "https://www.facebook.com/dalbaJapan/",
+   "page_name": "dalba_japan"
   },
   "accounts": [
-   "SKIN1004 Japan",
-   "mayuchaninthesky"
+   "dalba_japan",
+   "0.myas_"
   ],
-  "partner": "mayuchaninthesky"
+  "partner": "0.myas_"
  },
  {
-  "id": "955669904036659",
-  "raw_page_name": "SKIN1004 Japan",
-  "snap_page_name": "Myrtus",
+  "id": "1398131985672238",
+  "raw_page_name": "dalba_japan",
+  "snap_page_name": "ばっちょ",
   "snap_current_page_name": null,
   "byline": null,
   "branded_content": {
-   "page_id": "105870264601185",
+   "page_id": "105780571252654",
    "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/100063063110517/",
-   "page_name": "SKIN1004 Japan"
+   "page_profile_uri": "https://www.facebook.com/dalbaJapan/",
+   "page_name": "dalba_japan"
   },
   "accounts": [
-   "SKIN1004 Japan",
-   "Myrtus"
+   "dalba_japan",
+   "ばっちょ"
   ],
-  "partner": "Myrtus"
+  "partner": "ばっちょ"
  },
  {
-  "id": "1425292723143798",
-  "raw_page_name": "SKIN1004 Japan",
-  "snap_page_name": "Httpkaho",
+  "id": "2234588067269176",
+  "raw_page_name": "dalba_japan",
+  "snap_page_name": "パン食べたい",
   "snap_current_page_name": null,
   "byline": null,
   "branded_content": {
-   "page_id": "105870264601185",
+   "page_id": "105780571252654",
    "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/100063063110517/",
-   "page_name": "SKIN1004 Japan"
+   "page_profile_uri": "https://www.facebook.com/dalbaJapan/",
+   "page_name": "dalba_japan"
   },
   "accounts": [
-   "SKIN1004 Japan",
-   "Httpkaho"
+   "dalba_japan",
+   "パン食べたい"
   ],
-  "partner": "Httpkaho"
+  "partner": "パン食べたい"
+ },
+ {
+  "id": "2235872540474714",
+  "raw_page_name": "dalba_japan",
+  "snap_page_name": "marii_u_",
+  "snap_current_page_name": null,
+  "byline": null,
+  "branded_content": {
+   "page_id": "105780571252654",
+   "page_is_deleted": false,
+   "page_profile_uri": "https://www.facebook.com/dalbaJapan/",
+   "page_name": "dalba_japan"
+  },
+  "accounts": [
+   "dalba_japan",
+   "marii_u_"
+  ],
+  "partner": "marii_u_"
  }
 ]

@@ -234,24 +234,6 @@
   "partner": "kaz.vx1"
  },
  {
-  "id": "1198170679524647",
-  "raw_page_name": "Dr.Reju-All JAPAN",
-  "snap_page_name": "望月拓未",
-  "snap_current_page_name": null,
-  "byline": null,
-  "branded_content": {
-   "page_id": "802962859572184",
-   "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/61582291898039/",
-   "page_name": "Dr.Reju-All JAPAN"
-  },
-  "accounts": [
-   "Dr.Reju-All JAPAN",
-   "望月拓未"
-  ],
-  "partner": "望月拓未"
- },
- {
   "id": "3423805267811004",
   "raw_page_name": "Dr.Reju-All JAPAN",
   "snap_page_name": "watashinohitorigoto0104",
@@ -432,42 +414,6 @@
   "partner": "moin.korea"
  },
  {
-  "id": "906808925827879",
-  "raw_page_name": "Dr.Reju-All JAPAN",
-  "snap_page_name": "2_5_2555",
-  "snap_current_page_name": null,
-  "byline": null,
-  "branded_content": {
-   "page_id": "802962859572184",
-   "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/61582291898039/",
-   "page_name": "Dr.Reju-All JAPAN"
-  },
-  "accounts": [
-   "Dr.Reju-All JAPAN",
-   "2_5_2555"
-  ],
-  "partner": "2_5_2555"
- },
- {
-  "id": "1711509900707424",
-  "raw_page_name": "Dr.Reju-All JAPAN",
-  "snap_page_name": "onikorea1",
-  "snap_current_page_name": null,
-  "byline": null,
-  "branded_content": {
-   "page_id": "802962859572184",
-   "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/61582291898039/",
-   "page_name": "Dr.Reju-All JAPAN"
-  },
-  "accounts": [
-   "Dr.Reju-All JAPAN",
-   "onikorea1"
-  ],
-  "partner": "onikorea1"
- },
- {
   "id": "1180482701027035",
   "raw_page_name": "Dr.Reju-All JAPAN",
   "snap_page_name": "Shu watanabe",
@@ -504,39 +450,93 @@
   "partner": "Shu watanabe"
  },
  {
-  "id": "2226399504580354",
-  "raw_page_name": "レノア / Lenor",
-  "snap_page_name": "kaho.skincare",
+  "id": "906808925827879",
+  "raw_page_name": "Dr.Reju-All JAPAN",
+  "snap_page_name": "2_5_2555",
   "snap_current_page_name": null,
   "byline": null,
   "branded_content": {
-   "page_id": "1502717556652727",
+   "page_id": "802962859572184",
    "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/Lenor.Japan/",
-   "page_name": "レノア / Lenor"
+   "page_profile_uri": "https://www.facebook.com/61582291898039/",
+   "page_name": "Dr.Reju-All JAPAN"
   },
   "accounts": [
-   "レノア / Lenor",
-   "kaho.skincare"
+   "Dr.Reju-All JAPAN",
+   "2_5_2555"
   ],
-  "partner": "kaho.skincare"
+  "partner": "2_5_2555"
  },
  {
-  "id": "1516101540429880",
-  "raw_page_name": "レノア / Lenor",
-  "snap_page_name": "msyui313",
+  "id": "1711509900707424",
+  "raw_page_name": "Dr.Reju-All JAPAN",
+  "snap_page_name": "onikorea1",
   "snap_current_page_name": null,
   "byline": null,
   "branded_content": {
-   "page_id": "1502717556652727",
+   "page_id": "802962859572184",
    "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/Lenor.Japan/",
-   "page_name": "レノア / Lenor"
+   "page_profile_uri": "https://www.facebook.com/61582291898039/",
+   "page_name": "Dr.Reju-All JAPAN"
   },
   "accounts": [
-   "レノア / Lenor",
-   "msyui313"
+   "Dr.Reju-All JAPAN",
+   "onikorea1"
   ],
-  "partner": "msyui313"
+  "partner": "onikorea1"
+ },
+ {
+  "id": "2269059546985152",
+  "raw_page_name": "Dr.Reju-All JAPAN",
+  "snap_page_name": "やこ",
+  "snap_current_page_name": null,
+  "byline": null,
+  "branded_content": {
+   "page_id": "802962859572184",
+   "page_is_deleted": false,
+   "page_profile_uri": "https://www.facebook.com/61582291898039/",
+   "page_name": "Dr.Reju-All JAPAN"
+  },
+  "accounts": [
+   "Dr.Reju-All JAPAN",
+   "やこ"
+  ],
+  "partner": "やこ"
+ },
+ {
+  "id": "1624088652830569",
+  "raw_page_name": "ナンバーズイン numbuzin",
+  "snap_page_name": "rorudoll",
+  "snap_current_page_name": null,
+  "byline": null,
+  "branded_content": {
+   "page_id": "104576071511556",
+   "page_is_deleted": false,
+   "page_profile_uri": "https://www.facebook.com/numbuzinJP/",
+   "page_name": "ナンバーズイン numbuzin"
+  },
+  "accounts": [
+   "ナンバーズイン numbuzin",
+   "rorudoll"
+  ],
+  "partner": "rorudoll"
+ },
+ {
+  "id": "1436074448430782",
+  "raw_page_name": "ナンバーズイン numbuzin",
+  "snap_page_name": "2__ni_na__7",
+  "snap_current_page_name": null,
+  "byline": null,
+  "branded_content": {
+   "page_id": "104576071511556",
+   "page_is_deleted": false,
+   "page_profile_uri": "https://www.facebook.com/numbuzinJP/",
+   "page_name": "ナンバーズイン numbuzin"
+  },
+  "accounts": [
+   "ナンバーズイン numbuzin",
+   "2__ni_na__7"
+  ],
+  "partner": "2__ni_na__7"
  }
 ]

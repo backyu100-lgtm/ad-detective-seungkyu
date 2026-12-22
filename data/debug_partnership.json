@@ -18,9 +18,9 @@
   "partner": "kayohada"
  },
  {
-  "id": "3650060535149181",
+  "id": "1141740368599923",
   "raw_page_name": "Dr.Reju-All JAPAN",
-  "snap_page_name": "kayohada",
+  "snap_page_name": "moko273",
   "snap_current_page_name": null,
   "byline": null,
   "branded_content": {
@@ -31,63 +31,9 @@
   },
   "accounts": [
    "Dr.Reju-All JAPAN",
-   "kayohada"
+   "moko273"
   ],
-  "partner": "kayohada"
- },
- {
-  "id": "1464240708685812",
-  "raw_page_name": "Dr.Reju-All JAPAN",
-  "snap_page_name": "kayohada",
-  "snap_current_page_name": null,
-  "byline": null,
-  "branded_content": {
-   "page_id": "802962859572184",
-   "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/61582291898039/",
-   "page_name": "Dr.Reju-All JAPAN"
-  },
-  "accounts": [
-   "Dr.Reju-All JAPAN",
-   "kayohada"
-  ],
-  "partner": "kayohada"
- },
- {
-  "id": "1556207706297359",
-  "raw_page_name": "Dr.Reju-All JAPAN",
-  "snap_page_name": "ogura_yuuna1013",
-  "snap_current_page_name": null,
-  "byline": null,
-  "branded_content": {
-   "page_id": "802962859572184",
-   "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/61582291898039/",
-   "page_name": "Dr.Reju-All JAPAN"
-  },
-  "accounts": [
-   "Dr.Reju-All JAPAN",
-   "ogura_yuuna1013"
-  ],
-  "partner": "ogura_yuuna1013"
- },
- {
-  "id": "2689338054860180",
-  "raw_page_name": "Dr.Reju-All JAPAN",
-  "snap_page_name": "ogura_yuuna1013",
-  "snap_current_page_name": null,
-  "byline": null,
-  "branded_content": {
-   "page_id": "802962859572184",
-   "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/61582291898039/",
-   "page_name": "Dr.Reju-All JAPAN"
-  },
-  "accounts": [
-   "Dr.Reju-All JAPAN",
-   "ogura_yuuna1013"
-  ],
-  "partner": "ogura_yuuna1013"
+  "partner": "moko273"
  },
  {
   "id": "1647049236346591",
@@ -126,9 +72,9 @@
   "partner": "えり韓国在住ママ"
  },
  {
-  "id": "2103258853639051",
+  "id": "1556207706297359",
   "raw_page_name": "Dr.Reju-All JAPAN",
-  "snap_page_name": "望月拓未",
+  "snap_page_name": "ogura_yuuna1013",
   "snap_current_page_name": null,
   "byline": null,
   "branded_content": {
@@ -139,9 +85,63 @@
   },
   "accounts": [
    "Dr.Reju-All JAPAN",
-   "望月拓未"
+   "ogura_yuuna1013"
   ],
-  "partner": "望月拓未"
+  "partner": "ogura_yuuna1013"
+ },
+ {
+  "id": "2689338054860180",
+  "raw_page_name": "Dr.Reju-All JAPAN",
+  "snap_page_name": "ogura_yuuna1013",
+  "snap_current_page_name": null,
+  "byline": null,
+  "branded_content": {
+   "page_id": "802962859572184",
+   "page_is_deleted": false,
+   "page_profile_uri": "https://www.facebook.com/61582291898039/",
+   "page_name": "Dr.Reju-All JAPAN"
+  },
+  "accounts": [
+   "Dr.Reju-All JAPAN",
+   "ogura_yuuna1013"
+  ],
+  "partner": "ogura_yuuna1013"
+ },
+ {
+  "id": "3650060535149181",
+  "raw_page_name": "Dr.Reju-All JAPAN",
+  "snap_page_name": "kayohada",
+  "snap_current_page_name": null,
+  "byline": null,
+  "branded_content": {
+   "page_id": "802962859572184",
+   "page_is_deleted": false,
+   "page_profile_uri": "https://www.facebook.com/61582291898039/",
+   "page_name": "Dr.Reju-All JAPAN"
+  },
+  "accounts": [
+   "Dr.Reju-All JAPAN",
+   "kayohada"
+  ],
+  "partner": "kayohada"
+ },
+ {
+  "id": "1464240708685812",
+  "raw_page_name": "Dr.Reju-All JAPAN",
+  "snap_page_name": "kayohada",
+  "snap_current_page_name": null,
+  "byline": null,
+  "branded_content": {
+   "page_id": "802962859572184",
+   "page_is_deleted": false,
+   "page_profile_uri": "https://www.facebook.com/61582291898039/",
+   "page_name": "Dr.Reju-All JAPAN"
+  },
+  "accounts": [
+   "Dr.Reju-All JAPAN",
+   "kayohada"
+  ],
+  "partner": "kayohada"
  },
  {
   "id": "4628978210752353",
@@ -162,9 +162,9 @@
   "partner": "望月拓未"
  },
  {
-  "id": "1141740368599923",
+  "id": "2103258853639051",
   "raw_page_name": "Dr.Reju-All JAPAN",
-  "snap_page_name": "moko273",
+  "snap_page_name": "望月拓未",
   "snap_current_page_name": null,
   "byline": null,
   "branded_content": {
@@ -175,9 +175,9 @@
   },
   "accounts": [
    "Dr.Reju-All JAPAN",
-   "moko273"
+   "望月拓未"
   ],
-  "partner": "moko273"
+  "partner": "望月拓未"
  },
  {
   "id": "1892507361927280",
@@ -234,42 +234,6 @@
   "partner": "kaz.vx1"
  },
  {
-  "id": "3423805267811004",
-  "raw_page_name": "Dr.Reju-All JAPAN",
-  "snap_page_name": "watashinohitorigoto0104",
-  "snap_current_page_name": null,
-  "byline": null,
-  "branded_content": {
-   "page_id": "802962859572184",
-   "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/61582291898039/",
-   "page_name": "Dr.Reju-All JAPAN"
-  },
-  "accounts": [
-   "Dr.Reju-All JAPAN",
-   "watashinohitorigoto0104"
-  ],
-  "partner": "watashinohitorigoto0104"
- },
- {
-  "id": "1473321418292232",
-  "raw_page_name": "Dr.Reju-All JAPAN",
-  "snap_page_name": "yonyon_kr_jp",
-  "snap_current_page_name": null,
-  "byline": null,
-  "branded_content": {
-   "page_id": "802962859572184",
-   "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/61582291898039/",
-   "page_name": "Dr.Reju-All JAPAN"
-  },
-  "accounts": [
-   "Dr.Reju-All JAPAN",
-   "yonyon_kr_jp"
-  ],
-  "partner": "yonyon_kr_jp"
- },
- {
   "id": "1179031141507750",
   "raw_page_name": "Dr.Reju-All JAPAN",
   "snap_page_name": "omayo_innerbeauty_happy",
@@ -288,9 +252,9 @@
   "partner": "omayo_innerbeauty_happy"
  },
  {
-  "id": "2071096050474861",
+  "id": "3423805267811004",
   "raw_page_name": "Dr.Reju-All JAPAN",
-  "snap_page_name": "yui___12.8",
+  "snap_page_name": "watashinohitorigoto0104",
   "snap_current_page_name": null,
   "byline": null,
   "branded_content": {
@@ -301,63 +265,9 @@
   },
   "accounts": [
    "Dr.Reju-All JAPAN",
-   "yui___12.8"
+   "watashinohitorigoto0104"
   ],
-  "partner": "yui___12.8"
- },
- {
-  "id": "1905646984117302",
-  "raw_page_name": "Dr.Reju-All JAPAN",
-  "snap_page_name": "みみみ",
-  "snap_current_page_name": null,
-  "byline": null,
-  "branded_content": {
-   "page_id": "802962859572184",
-   "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/61582291898039/",
-   "page_name": "Dr.Reju-All JAPAN"
-  },
-  "accounts": [
-   "Dr.Reju-All JAPAN",
-   "みみみ"
-  ],
-  "partner": "みみみ"
- },
- {
-  "id": "1510532677706734",
-  "raw_page_name": "Dr.Reju-All JAPAN",
-  "snap_page_name": "rena_yoshitsugu",
-  "snap_current_page_name": null,
-  "byline": null,
-  "branded_content": {
-   "page_id": "802962859572184",
-   "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/61582291898039/",
-   "page_name": "Dr.Reju-All JAPAN"
-  },
-  "accounts": [
-   "Dr.Reju-All JAPAN",
-   "rena_yoshitsugu"
-  ],
-  "partner": "rena_yoshitsugu"
- },
- {
-  "id": "2065064640806111",
-  "raw_page_name": "Dr.Reju-All JAPAN",
-  "snap_page_name": "Mayuka Shimizu",
-  "snap_current_page_name": null,
-  "byline": null,
-  "branded_content": {
-   "page_id": "802962859572184",
-   "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/61582291898039/",
-   "page_name": "Dr.Reju-All JAPAN"
-  },
-  "accounts": [
-   "Dr.Reju-All JAPAN",
-   "Mayuka Shimizu"
-  ],
-  "partner": "Mayuka Shimizu"
+  "partner": "watashinohitorigoto0104"
  },
  {
   "id": "1714400520302805",
@@ -378,6 +288,78 @@
   "partner": "ライフスタイル"
  },
  {
+  "id": "1473321418292232",
+  "raw_page_name": "Dr.Reju-All JAPAN",
+  "snap_page_name": "yonyon_kr_jp",
+  "snap_current_page_name": null,
+  "byline": null,
+  "branded_content": {
+   "page_id": "802962859572184",
+   "page_is_deleted": false,
+   "page_profile_uri": "https://www.facebook.com/61582291898039/",
+   "page_name": "Dr.Reju-All JAPAN"
+  },
+  "accounts": [
+   "Dr.Reju-All JAPAN",
+   "yonyon_kr_jp"
+  ],
+  "partner": "yonyon_kr_jp"
+ },
+ {
+  "id": "2071096050474861",
+  "raw_page_name": "Dr.Reju-All JAPAN",
+  "snap_page_name": "yui___12.8",
+  "snap_current_page_name": null,
+  "byline": null,
+  "branded_content": {
+   "page_id": "802962859572184",
+   "page_is_deleted": false,
+   "page_profile_uri": "https://www.facebook.com/61582291898039/",
+   "page_name": "Dr.Reju-All JAPAN"
+  },
+  "accounts": [
+   "Dr.Reju-All JAPAN",
+   "yui___12.8"
+  ],
+  "partner": "yui___12.8"
+ },
+ {
+  "id": "1510532677706734",
+  "raw_page_name": "Dr.Reju-All JAPAN",
+  "snap_page_name": "rena_yoshitsugu",
+  "snap_current_page_name": null,
+  "byline": null,
+  "branded_content": {
+   "page_id": "802962859572184",
+   "page_is_deleted": false,
+   "page_profile_uri": "https://www.facebook.com/61582291898039/",
+   "page_name": "Dr.Reju-All JAPAN"
+  },
+  "accounts": [
+   "Dr.Reju-All JAPAN",
+   "rena_yoshitsugu"
+  ],
+  "partner": "rena_yoshitsugu"
+ },
+ {
+  "id": "1905646984117302",
+  "raw_page_name": "Dr.Reju-All JAPAN",
+  "snap_page_name": "みみみ",
+  "snap_current_page_name": null,
+  "byline": null,
+  "branded_content": {
+   "page_id": "802962859572184",
+   "page_is_deleted": false,
+   "page_profile_uri": "https://www.facebook.com/61582291898039/",
+   "page_name": "Dr.Reju-All JAPAN"
+  },
+  "accounts": [
+   "Dr.Reju-All JAPAN",
+   "みみみ"
+  ],
+  "partner": "みみみ"
+ },
+ {
   "id": "1707136284115507",
   "raw_page_name": "Dr.Reju-All JAPAN",
   "snap_page_name": "信近エリ 抗老化オタク",
@@ -394,24 +376,6 @@
    "信近エリ 抗老化オタク"
   ],
   "partner": "信近エリ 抗老化オタク"
- },
- {
-  "id": "2152119138764643",
-  "raw_page_name": "Dr.Reju-All JAPAN",
-  "snap_page_name": "moin.korea",
-  "snap_current_page_name": null,
-  "byline": null,
-  "branded_content": {
-   "page_id": "802962859572184",
-   "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/61582291898039/",
-   "page_name": "Dr.Reju-All JAPAN"
-  },
-  "accounts": [
-   "Dr.Reju-All JAPAN",
-   "moin.korea"
-  ],
-  "partner": "moin.korea"
  },
  {
   "id": "1180482701027035",
@@ -468,24 +432,6 @@
   "partner": "2_5_2555"
  },
  {
-  "id": "1711509900707424",
-  "raw_page_name": "Dr.Reju-All JAPAN",
-  "snap_page_name": "onikorea1",
-  "snap_current_page_name": null,
-  "byline": null,
-  "branded_content": {
-   "page_id": "802962859572184",
-   "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/61582291898039/",
-   "page_name": "Dr.Reju-All JAPAN"
-  },
-  "accounts": [
-   "Dr.Reju-All JAPAN",
-   "onikorea1"
-  ],
-  "partner": "onikorea1"
- },
- {
   "id": "2269059546985152",
   "raw_page_name": "Dr.Reju-All JAPAN",
   "snap_page_name": "やこ",
@@ -504,9 +450,9 @@
   "partner": "やこ"
  },
  {
-  "id": "1164808329470065",
+  "id": "1890194558979670",
   "raw_page_name": "Dr.Reju-All JAPAN",
-  "snap_page_name": "erika.mu_korea",
+  "snap_page_name": "moin.korea",
   "snap_current_page_name": null,
   "byline": null,
   "branded_content": {
@@ -517,26 +463,80 @@
   },
   "accounts": [
    "Dr.Reju-All JAPAN",
-   "erika.mu_korea"
+   "moin.korea"
   ],
-  "partner": "erika.mu_korea"
+  "partner": "moin.korea"
  },
  {
-  "id": "1175116168441470",
-  "raw_page_name": "Aestura_エストラ_JP",
-  "snap_page_name": "麻亜里",
+  "id": "1726286478868572",
+  "raw_page_name": "Dr.Reju-All JAPAN",
+  "snap_page_name": "ライフスタイル",
   "snap_current_page_name": null,
   "byline": null,
   "branded_content": {
-   "page_id": "107102462346756",
+   "page_id": "802962859572184",
    "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/aesturajpofficial/",
-   "page_name": "Aestura_エストラ_JP"
+   "page_profile_uri": "https://www.facebook.com/61582291898039/",
+   "page_name": "Dr.Reju-All JAPAN"
   },
   "accounts": [
-   "Aestura_エストラ_JP",
-   "麻亜里"
+   "Dr.Reju-All JAPAN",
+   "ライフスタイル"
   ],
-  "partner": "麻亜里"
+  "partner": "ライフスタイル"
+ },
+ {
+  "id": "1624088652830569",
+  "raw_page_name": "ナンバーズイン numbuzin",
+  "snap_page_name": "rorudoll",
+  "snap_current_page_name": null,
+  "byline": null,
+  "branded_content": {
+   "page_id": "104576071511556",
+   "page_is_deleted": false,
+   "page_profile_uri": "https://www.facebook.com/numbuzinJP/",
+   "page_name": "ナンバーズイン numbuzin"
+  },
+  "accounts": [
+   "ナンバーズイン numbuzin",
+   "rorudoll"
+  ],
+  "partner": "rorudoll"
+ },
+ {
+  "id": "1436074448430782",
+  "raw_page_name": "ナンバーズイン numbuzin",
+  "snap_page_name": "2__ni_na__7",
+  "snap_current_page_name": null,
+  "byline": null,
+  "branded_content": {
+   "page_id": "104576071511556",
+   "page_is_deleted": false,
+   "page_profile_uri": "https://www.facebook.com/numbuzinJP/",
+   "page_name": "ナンバーズイン numbuzin"
+  },
+  "accounts": [
+   "ナンバーズイン numbuzin",
+   "2__ni_na__7"
+  ],
+  "partner": "2__ni_na__7"
+ },
+ {
+  "id": "1719568732461070",
+  "raw_page_name": "ナンバーズイン numbuzin",
+  "snap_page_name": "callitadays",
+  "snap_current_page_name": null,
+  "byline": null,
+  "branded_content": {
+   "page_id": "104576071511556",
+   "page_is_deleted": false,
+   "page_profile_uri": "https://www.facebook.com/numbuzinJP/",
+   "page_name": "ナンバーズイン numbuzin"
+  },
+  "accounts": [
+   "ナンバーズイン numbuzin",
+   "callitadays"
+  ],
+  "partner": "callitadays"
  }
 ]

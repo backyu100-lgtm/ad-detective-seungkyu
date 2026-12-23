@@ -486,57 +486,57 @@
   "partner": "ライフスタイル"
  },
  {
-  "id": "1624088652830569",
-  "raw_page_name": "ナンバーズイン numbuzin",
-  "snap_page_name": "rorudoll",
+  "id": "1175116168441470",
+  "raw_page_name": "Aestura_エストラ_JP",
+  "snap_page_name": "麻亜里",
   "snap_current_page_name": null,
   "byline": null,
   "branded_content": {
-   "page_id": "104576071511556",
+   "page_id": "107102462346756",
    "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/numbuzinJP/",
-   "page_name": "ナンバーズイン numbuzin"
+   "page_profile_uri": "https://www.facebook.com/aesturajpofficial/",
+   "page_name": "Aestura_エストラ_JP"
   },
   "accounts": [
-   "ナンバーズイン numbuzin",
-   "rorudoll"
+   "Aestura_エストラ_JP",
+   "麻亜里"
   ],
-  "partner": "rorudoll"
+  "partner": "麻亜里"
  },
  {
-  "id": "1436074448430782",
-  "raw_page_name": "ナンバーズイン numbuzin",
-  "snap_page_name": "2__ni_na__7",
+  "id": "1048335301654624",
+  "raw_page_name": "イニスフリージャパン",
+  "snap_page_name": "s_katsuya_",
   "snap_current_page_name": null,
   "byline": null,
   "branded_content": {
-   "page_id": "104576071511556",
+   "page_id": "103122077927904",
    "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/numbuzinJP/",
-   "page_name": "ナンバーズイン numbuzin"
+   "page_profile_uri": "https://www.facebook.com/JPinnisfree/",
+   "page_name": "イニスフリージャパン"
   },
   "accounts": [
-   "ナンバーズイン numbuzin",
-   "2__ni_na__7"
+   "イニスフリージャパン",
+   "s_katsuya_"
   ],
-  "partner": "2__ni_na__7"
+  "partner": "s_katsuya_"
  },
  {
-  "id": "1719568732461070",
-  "raw_page_name": "ナンバーズイン numbuzin",
-  "snap_page_name": "callitadays",
+  "id": "1140658732183069",
+  "raw_page_name": "ジョンソンボディケア　Johnson's body care",
+  "snap_page_name": "miyu__.oo",
   "snap_current_page_name": null,
-  "byline": null,
+  "byline": "",
   "branded_content": {
-   "page_id": "104576071511556",
+   "page_id": "1489245574704420",
    "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/numbuzinJP/",
-   "page_name": "ナンバーズイン numbuzin"
+   "page_profile_uri": "https://www.facebook.com/Johnsonbodycare.jp/",
+   "page_name": "ジョンソンボディケア　Johnson's body care"
   },
   "accounts": [
-   "ナンバーズイン numbuzin",
-   "callitadays"
+   "ジョンソンボディケア　Johnson's body care",
+   "miyu__.oo"
   ],
-  "partner": "callitadays"
+  "partner": "miyu__.oo"
  }
 ]

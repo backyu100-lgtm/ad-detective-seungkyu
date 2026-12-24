@@ -1,0 +1,34 @@
+name: 광고 탐정 승규 - 큰 영상 저용량 사본 만들기
+
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/shrink-now"]   # 이 파일을 바꿔서 올리면 한 번 실행
+
+permissions:
+  contents: read
+
+concurrency:
+  group: shrink
+  cancel-in-progress: false
+
+jobs:
+  shrink:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: 설치
+        run: |
+          sudo apt-get update -y -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q google-api-python-client google-auth PyYAML requests Pillow
+      - name: 큰 영상 → _small.mp4 사본
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+        run: python shrink_drive.py

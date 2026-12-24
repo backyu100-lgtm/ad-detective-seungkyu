@@ -31,7 +31,7 @@ import yaml
 sys.path.insert(0, str(Path(__file__).parent / "src"))
 import store  # noqa: E402
 import vault  # noqa: E402
-from media import download, make_previews, save_thumb  # noqa: E402
+from media import download, make_previews, save_thumb, shrink_video, SMALL_LIMIT  # noqa: E402
 
 JST = timezone(timedelta(hours=9))
 OUT = Path("out")
@@ -322,6 +322,12 @@ def save_media(rec: dict, media: list[dict], drive, month: str, today: str, lock
                         with lock:          # 드라이브 업로드는 한 번에 하나씩
                             fid = drive.upload(str(path), fname, folder, month)
                         rec.setdefault("files", []).append({"id": fid, "type": kind})
+                        if kind == "video" and path.stat().st_size > SMALL_LIMIT:   # 큰 영상은 보기용 저용량 사본도
+                            small = path.with_name(path.stem + "_small.mp4")
+                            if shrink_video(path, small):
+                                with lock:
+                                    sid = drive.upload(str(small), fname.rsplit(".", 1)[0] + "_small.mp4", folder, month)
+                                rec["files"].append({"id": sid, "type": "video_small"})
                     except Exception as e:
                         print(f"  ! 드라이브 업로드 실패: {e}")
     except Exception as e:

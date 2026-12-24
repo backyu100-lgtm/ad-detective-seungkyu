@@ -78,3 +78,17 @@ def save_thumb(ad_id: str, media: list[dict]) -> str | None:
             if ok:
                 return thumb.name
     return None
+
+
+SMALL_LIMIT = 9.5 * 1024 * 1024   # 이보다 큰 영상은 '보기용 저용량 사본'을 하나 더 만든다 (Claude가 드라이브에서 바로 열 수 있게)
+
+
+def shrink_video(src: Path, dest: Path) -> bool:
+    """세로 540px·저비트레이트 사본. 9.5MB를 넘으면 360px로 한 번 더 줄인다."""
+    for width, crf, ab in [(540, 30, "64k"), (360, 34, "48k")]:
+        ok = _ff(["-i", str(src), "-vf", f"scale='min({width},iw)':-2", "-c:v", "libx264", "-preset", "veryfast",
+                  "-crf", str(crf), "-c:a", "aac", "-b:a", ab, "-movflags", "+faststart", str(dest)])
+        if ok and dest.exists() and dest.stat().st_size <= SMALL_LIMIT:
+            return True
+    return False
+

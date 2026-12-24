@@ -54,24 +54,6 @@
   "partner": "ogura_yuuna1013"
  },
  {
-  "id": "2689338054860180",
-  "raw_page_name": "Dr.Reju-All JAPAN",
-  "snap_page_name": "ogura_yuuna1013",
-  "snap_current_page_name": null,
-  "byline": null,
-  "branded_content": {
-   "page_id": "802962859572184",
-   "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/61582291898039/",
-   "page_name": "Dr.Reju-All JAPAN"
-  },
-  "accounts": [
-   "Dr.Reju-All JAPAN",
-   "ogura_yuuna1013"
-  ],
-  "partner": "ogura_yuuna1013"
- },
- {
   "id": "1965135844466016",
   "raw_page_name": "Dr.Reju-All JAPAN",
   "snap_page_name": "ogura_yuuna1013",
@@ -360,6 +342,24 @@
   "partner": "Shu watanabe"
  },
  {
+  "id": "1136119385715527",
+  "raw_page_name": "Dr.Reju-All JAPAN",
+  "snap_page_name": "Shu watanabe",
+  "snap_current_page_name": null,
+  "byline": null,
+  "branded_content": {
+   "page_id": "802962859572184",
+   "page_is_deleted": false,
+   "page_profile_uri": "https://www.facebook.com/61582291898039/",
+   "page_name": "Dr.Reju-All JAPAN"
+  },
+  "accounts": [
+   "Dr.Reju-All JAPAN",
+   "Shu watanabe"
+  ],
+  "partner": "Shu watanabe"
+ },
+ {
   "id": "1905646984117302",
   "raw_page_name": "Dr.Reju-All JAPAN",
   "snap_page_name": "みみみ",
@@ -486,22 +486,22 @@
   "partner": "mire_k_23"
  },
  {
-  "id": "1330442555904111",
-  "raw_page_name": "Anua Japan",
-  "snap_page_name": "Mayolifestyle",
+  "id": "1503946715163952",
+  "raw_page_name": "레디영JP",
+  "snap_page_name": "hokawakanonn",
   "snap_current_page_name": null,
-  "byline": null,
+  "byline": "",
   "branded_content": {
-   "page_id": "100213732027223",
+   "page_id": "1182186184975230",
    "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/100070984683903/",
-   "page_name": "Anua Japan"
+   "page_profile_uri": "https://www.facebook.com/61590482052707/",
+   "page_name": "레디영JP"
   },
   "accounts": [
-   "Anua Japan",
-   "Mayolifestyle"
+   "레디영JP",
+   "hokawakanonn"
   ],
-  "partner": "Mayolifestyle"
+  "partner": "hokawakanonn"
  },
  {
   "id": "1624088652830569",

@@ -139,6 +139,7 @@ header,.report,.tabs,.filters,.search,.bp,.set,.qchips{padding-left:12px;padding
 
 <nav class="tabs">
   <button class="tab on" data-v="ads">🗂 전체 소재</button>
+  <button class="tab" data-v="analyzed">🧠 분석 소재</button>
   <button class="tab" data-v="trend">📈 카피 트렌드</button>
   <button class="tab" data-v="partner">🤝 협력 광고</button>
   <button class="tab" data-v="brand">🏷 브랜드</button>
@@ -172,6 +173,7 @@ header,.report,.tabs,.filters,.search,.bp,.set,.qchips{padding-left:12px;padding
 <script>
 let D = null, VIEW = "ads", LIMIT = 120, TODAY = "", SHA = null, BRAND = null, AIQ = null, TREND = { unit: "week", off: 0 };
 let SET = { watch: [], brands: [], keywords: [], blocked_pages: [], hidden: [], trend_hidden: [], aliases: {}, synonyms: {}, channels: {}, ad_brands: {} };
+let ANF = "all";   // 🧠 분석 소재 탭 안의 빠른 선택
 let PMODE = "brand", POPEN = null, SELB = new Set(), SEED = 0, PW = "", PERIOD = null;
 const TREND_SUGGEST = ["QOO10", "PR", "メガ割", "OFF", "GET", "AMAZON", "JAPAN", "チェック", "最大", "購入", "公式", "限定", "今だけ", "セール", "クーポン"];
 let SHOWHIDDEN = false;
@@ -344,7 +346,10 @@ function filtered() {
   const b = $("#fBrand").value.trim().toLowerCase(), src = $("#fSource").value, st = $("#fStatus").value, days = +$("#fDays").value || 0,
         g = $("#fGrade").value, txt = $("#fText").value.trim().toLowerCase(), p = $("#fPartner").checked, risk = $("#fRisk").checked,
         ty = $("#fType").value, cat = $("#fCat").value, ch = $("#fCh").value;
+  const AV = VIEW === "analyzed";
   let r = visibleAds().filter(a =>
+    (!AV || ((a.analysis || a.analysis_claude) &&
+             (ANF === "all" || (ANF === "claude" ? a.analysis_claude : (a.analysis_claude || a.analysis)?.grade === ANF)))) &&
     (!ty || mtype(a) === ty) && (!cat || (a.cats || []).includes(cat)) && (!ch || a.channel === ch) &&
     (!b || (b === UNK.toLowerCase() ? !isKnown(a) : (brandOf(a).toLowerCase() === b || brandOf(a).toLowerCase().includes(b) || (a.page_name || "").toLowerCase().includes(b)))) &&
     (!src || a.source === src) &&
@@ -364,7 +369,7 @@ function filtered() {
   const key = $("#fSort").value;
   if (key === "random") {
     // 맨날 보던 장수 소재만 위에 오지 않게: 14일 이상 소재를 섞되, 하루 동안은 같은 순서 유지 (🔀로 다시 섞기)
-    if (!(+$("#fDays").value) && st !== "new" && !PERIOD) r = r.filter(a => a.run_days >= 14);
+    if (!(+$("#fDays").value) && st !== "new" && !PERIOD && !AV) r = r.filter(a => a.run_days >= 14);
     const seed = TODAY + "|" + SEED;
     const h = x => { let v = 2166136261; for (const ch of seed + x) v = Math.imul(v ^ ch.charCodeAt(0), 16777619); return v >>> 0; };
     r = r.map(a => [h(a.id), a]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
@@ -373,7 +378,7 @@ function filtered() {
   return r;
 }
 function render() {
-  $("#filters").style.display = VIEW === "ads" ? "flex" : "none";
+  $("#filters").style.display = VIEW === "ads" || VIEW === "analyzed" ? "flex" : "none";
   if (VIEW === "partner") return renderPartner();
   if (VIEW === "brand") return renderBrand();
   if (VIEW === "brandpage") return renderBrandPage();
@@ -383,13 +388,22 @@ function render() {
   const list = filtered();
   document.querySelectorAll("#qst button").forEach(bt => bt.classList.toggle("on", bt.dataset.s === $("#fStatus").value));
   $("#reshuffle").style.display = $("#fSort").value === "random" ? "" : "none";
-  $("#count").textContent = list.length + "개" + ($("#fSort").value === "random" && !(+$("#fDays").value) && $("#fStatus").value !== "new" && !AIQ && !PERIOD ? " (14일 이상 랜덤)" : "");
-  if (!list.length) return $("#view").innerHTML = '<p class="empty">조건에 맞는 소재가 없어요.</p>';
+  $("#count").textContent = list.length + "개" + ($("#fSort").value === "random" && !(+$("#fDays").value) && $("#fStatus").value !== "new" && !AIQ && !PERIOD && VIEW !== "analyzed" ? " (14일 이상 랜덤)" : "");
+  const head = VIEW === "analyzed" ? analyzedHead() : "";
+  if (!list.length) return $("#view").innerHTML = head + '<p class="empty">조건에 맞는 소재가 없어요.</p>';
   const shown = list.slice(0, LIMIT);
-  $("#view").innerHTML = '<div class="grid">' + shown.map(card).join("") + "</div>" +
+  $("#view").innerHTML = head + '<div class="grid">' + shown.map(card).join("") + "</div>" +
     (list.length > LIMIT ? `<p class="empty" style="text-align:center"><button class="tab" id="more">더 보기 (${list.length - LIMIT}개 남음)</button></p>` : "");
   if ($("#more")) $("#more").onclick = () => { LIMIT += 120; render(); };
   bindCards();
+}
+function analyzedHead() {
+  const all = visibleAds().filter(a => a.analysis || a.analysis_claude);
+  const n = k => k === "all" ? all.length : k === "claude" ? all.filter(a => a.analysis_claude).length
+                 : all.filter(a => (a.analysis_claude || a.analysis)?.grade === k).length;
+  const opt = [["all", "전체 분석"], ["claude", "🧠 Claude 심층"], ["A", "A 바로 응용"], ["B", "B 구조만 참고"], ["C", "C 베끼기 어려움"]];
+  return `<div class="panel" style="margin-bottom:12px"><div class="small" style="margin-bottom:6px">AI가 분석한 소재만 모았어요 · 미분석 ${visibleAds().length - all.length}개</div>
+    <div class="qchips">${opt.map(([k, l]) => `<button class="tab ${ANF === k ? "on" : ""}" onclick="ANF='${k}';LIMIT=120;render()">${l} ${n(k)}</button>`).join(" ")}</div></div>`;
 }
 function bindCards() { document.querySelectorAll(".ad, .mini > div").forEach(el => el.onclick = () => openModal(el.dataset.id)); }
 function card(a) {

@@ -36,6 +36,11 @@ def main():
     names = {(f["parents"][0] if f.get("parents") else "", f["name"]) for f in vids}
     todo = [f for f in vids if int(f.get("size", 0)) > SMALL_LIMIT and not f["name"].endswith("_small.mp4")
             and ((f["parents"][0] if f.get("parents") else ""), f["name"].rsplit(".", 1)[0] + "_small.mp4") not in names]
+    first = Path(__file__).parent / ".github" / "shrink-first.txt"   # 먼저 처리할 파일 ID (분석이 급한 것)
+    if first.exists():
+        pri = [x.strip() for x in first.read_text().split() if x.strip()]
+        rank = {fid: i for i, fid in enumerate(pri)}
+        todo.sort(key=lambda f: rank.get(f["id"], len(pri)))
     print(f"🎞 영상 {len(vids)}개 중 큰 영상 {len(todo)}개 → 저용량 사본 만들기", flush=True)
     t0, ok = time.time(), 0
     for i, f in enumerate(todo, 1):

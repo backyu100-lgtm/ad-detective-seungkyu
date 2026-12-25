@@ -504,24 +504,6 @@
   "partner": "mire_k_23"
  },
  {
-  "id": "1330442555904111",
-  "raw_page_name": "Anua Japan",
-  "snap_page_name": "Mayolifestyle",
-  "snap_current_page_name": null,
-  "byline": null,
-  "branded_content": {
-   "page_id": "100213732027223",
-   "page_is_deleted": false,
-   "page_profile_uri": "https://www.facebook.com/100070984683903/",
-   "page_name": "Anua Japan"
-  },
-  "accounts": [
-   "Anua Japan",
-   "Mayolifestyle"
-  ],
-  "partner": "Mayolifestyle"
- },
- {
   "id": "1624088652830569",
   "raw_page_name": "ナンバーズイン numbuzin",
   "snap_page_name": "rorudoll",
@@ -538,5 +520,23 @@
    "rorudoll"
   ],
   "partner": "rorudoll"
+ },
+ {
+  "id": "1436074448430782",
+  "raw_page_name": "ナンバーズイン numbuzin",
+  "snap_page_name": "2__ni_na__7",
+  "snap_current_page_name": null,
+  "byline": null,
+  "branded_content": {
+   "page_id": "104576071511556",
+   "page_is_deleted": false,
+   "page_profile_uri": "https://www.facebook.com/numbuzinJP/",
+   "page_name": "ナンバーズイン numbuzin"
+  },
+  "accounts": [
+   "ナンバーズイン numbuzin",
+   "2__ni_na__7"
+  ],
+  "partner": "2__ni_na__7"
  }
 ]
